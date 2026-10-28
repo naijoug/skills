@@ -17,6 +17,17 @@ def ensure_dir(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
+def confined_path(project_root: Path, value: str) -> Path:
+    """Reject escaping paths (including existing symlinks) before any mutation."""
+    relative = Path(value)
+    if relative.is_absolute() or not value.strip():
+        raise ValueError(f"Expected a project-relative path: {value!r}")
+    target = (project_root / relative).resolve()
+    if target == project_root or not target.is_relative_to(project_root):
+        raise ValueError(f"Path escapes the project or names its root: {value!r}")
+    return target
+
+
 def ensure_gitignore_entry(project_root: Path, entry: str) -> Path:
     gitignore_path = project_root / ".gitignore"
     if gitignore_path.exists():
@@ -86,11 +97,22 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
     project_root = Path(args.project_root).expanduser().resolve()
-    docs_path = project_root / args.docs_path
-    ref_dir = project_root / args.ref_dir
-    repos_dir = ref_dir / "repos"
+    try:
+        docs_path = confined_path(project_root, args.docs_path)
+        ref_dir = confined_path(project_root, args.ref_dir)
+        repos_dir = confined_path(project_root, str(Path(args.ref_dir) / "repos"))
+        confined_path(project_root, ".gitignore")
+        # Validate the default docs directory too, even with a custom docs path.
+        confined_path(project_root, "docs")
+        if docs_path.exists() and not docs_path.is_file():
+            raise ValueError("The reference document path must name a file")
+        if ref_dir.exists() and not ref_dir.is_dir():
+            raise ValueError("The reference directory must name a directory")
+    except ValueError as error:
+        parser.error(str(error))
 
     ensure_dir(project_root / "docs")
     ensure_dir(ref_dir)

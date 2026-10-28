@@ -1,7 +1,7 @@
 id: ng-design-ui-mockup-prompt-brief
-version: 1.0.1
+version: 1.1.0
 title: UI Mockup Prompt Brief
-summary: Turn an existing product screen or feature idea into a grounded high-fidelity UI mockup prompt with one focused design direction and verifiable workflow constraints
+summary: Create a grounded mockup brief from a product screen or supplied concept, preserving the workflow while exploring one focused design direction.
 kind: prompt_only
 tags:
   - design

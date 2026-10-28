@@ -93,7 +93,8 @@ The metadata checker discovers directories containing either `SKILL.md` or
 skills. A metadata-only draft in `skills/` fails validation rather than being
 silently omitted.
 
-The full check runs metadata checks, disposable-fixture regression tests, the error-boundary
+The full check runs metadata and package-local link checks, copy-install validation,
+disposable-fixture regression tests for active helpers, the error-boundary
 package checks, coverage checks, and the perfect-predictor scorer smoke. It does
 not access production, require an API key, or start a preview. Manager application
 changes and their tests belong to Loom; this repository only checks content and
@@ -104,6 +105,13 @@ mandatory host constraints fixed. Compare no optional skill, the current skill,
 and the revised skill on representative tasks. Record actual completion, unwanted
 questions, tool calls, time and available token usage. A score from perfect or
 keyword-demo predicts none of those outcomes; do not label it a model evaluation.
+
+## Optional task references
+
+- Content-only changes: [scoped verification](verification/content-only.md).
+- Requested lessons or training material: [teaching material](workflows/teaching-plan.md).
+
+These are ordinary references, not extra skill entrypoints or automatic gates.
 
 ## Installed instructions
 
@@ -133,7 +141,7 @@ outside this skill-authoring change.
 ## Active and archived skills
 
 Only `skills/` is the active collection. See
-[the consolidation map](skills-consolidation-2026-10-15.md) for disabled and merged
+[the current consolidation map](skills-consolidation-2026-10-28.md) for disabled and merged
 IDs. Archived packages keep their original bytes under `archive/skills/` with
 `SKILL.md.disabled` and `skill.yaml.disabled` filenames so recursive importers do
 not rediscover them. Do not add new runtime dependencies on archived packages.

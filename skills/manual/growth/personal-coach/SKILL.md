@@ -1,6 +1,6 @@
 ---
 name: ng-growth-personal-coach
-description: Use when the user asks about personal tech growth planning, skill assessment, daily/weekly/monthly practice recommendations, learning roadmap, or career development strategy
+description: Plan technical growth, recommend practice, or review learning evidence and create capability cards. Use for requested coaching, not routine implementation.
 ---
 
 # Personal Growth Coach
@@ -28,6 +28,7 @@ Load only the reference matching the request:
 
 | Request | Reference |
 | --- | --- |
+| Turn completed practice or experiments into capability evidence | [Evidence card](references/evidence-card.md) |
 | Set up a persistent growth roadmap | [Setup](references/setup.md) |
 | Choose today's practice | [Daily](references/daily.md) |
 | Review the week or plan next week | [Weekly](references/weekly.md) |

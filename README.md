@@ -12,49 +12,27 @@ Old Manager data import and rollback are outside the current scope.
 ```text
 .
 ├── scripts/          # Standalone content quality tools
+├── docs/             # Authoring, migration and optional workflow references
 ├── archive/skills/   # Disabled source packages; not installable entries
 └── skills/
-    ├── auto/
-    │   ├── in-english/
-    │   └── skill-smith/
-    ├── cron/
-    │   ├── daily-til/
-    │   ├── daily-trending/
-    │   ├── hourly-progress/
-    │   └── weekly-retro/
+    ├── auto/         # in-english, skill-smith
+    ├── cron/         # daily-til, daily-trending, hourly-progress, weekly-retro
     └── manual/
-        ├── design/
-        │   ├── inline-command-palette-minimum/
-        │   └── ui-mockup-prompt-brief/
-        ├── growth/
-        │   ├── engineering/
-        │   ├── evidence-card-loop/
-        │   ├── income-asset-validation/
-        │   └── personal-coach/
-        ├── plan/
-        │   ├── create/
-        │   └── teaching/
-        ├── review/
-        │   ├── agent-preflight-script-test/
-        │   ├── agent-release-gate/
-        │   ├── audit-evidence-boundary/
-        │   ├── content-only-docs-proof-gate/
-        │   ├── deployed-is-not-public-go/
-        │   ├── error-boundary/
-        │   └── handoff-receipt/
-        └── tool/
-            ├── debug-loom/
-            ├── openclaw/
-            ├── ref/
-            └── who-am-i/
+        ├── design/   # inline-command-palette-minimum, ui-mockup-prompt-brief
+        ├── growth/   # engineering, income-asset-validation, personal-coach
+        ├── plan/     # create
+        ├── review/   # agent-preflight-script-test, agent-release-gate,
+        │             # error-boundary, handoff-receipt
+        └── tool/     # debug-loom, openclaw, ref
 ```
 
 
-The 2026-10-15 consolidation leaves **25 active skills**: eight generic entries
-are disabled, eight duplicate entries are merged into five existing workflows,
-and two diagnostics are now ordinary reference documents. Original packages are
-preserved in `archive/skills/2026-10-15/` without discoverable entrypoint filenames.
-See the [migration and restore map](docs/skills-consolidation-2026-10-15.md).
+The 2026-10-28 usability pass leaves **19 active skills**: three overlapping
+entries are merged into existing workflows, two generic writing/verification
+entries become optional documentation, and the unreliable personal-profile
+pipeline is disabled. Original sources remain recoverable under
+`archive/skills/2026-10-28/`. See the [current migration and usability report](docs/skills-consolidation-2026-10-28.md)
+and the [earlier consolidation](docs/skills-consolidation-2026-10-15.md).
 
 ## Skill Categories
 
@@ -273,7 +251,9 @@ metadata-only skills cannot silently pass. Metadata needs non-empty `id`, `versi
 python3 scripts/quality/check-skill-metadata.py
 ```
 
-The checker also requires manual skills to declare the explicit-only invocation
+The checker verifies relative Markdown links throughout each package, including
+conditional references, and rejects links escaping the package so copy installs
+remain usable. It also requires manual skills to declare the explicit-only invocation
 policy as a boolean under `policy`, and checks frontmatter names, matching IDs,
 semantic versions, duplicate IDs and bundled Markdown links. Metadata uses the
 repository's block-style YAML subset (two-space indentation, scalars and block

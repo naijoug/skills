@@ -60,6 +60,13 @@ class SkillLifecycleTests(unittest.TestCase):
             ids = set(re.findall(r"\bng-[a-z0-9]+(?:-[a-z0-9]+)*\b", path.read_text()))
             self.assertFalse(ids & retired, f"{path}: {ids & retired}")
 
+    def test_retired_test_sources_remain_recoverable(self):
+        for manifest in (ROOT / "archive/skills").glob("*/retired-tests/manifest.json"):
+            entry = json.loads(manifest.read_text())
+            archived = manifest.parent / (Path(entry["original"]).name + ".disabled")
+            self.assertEqual(hashlib.sha256(archived.read_bytes()).hexdigest(), entry["sha256"])
+            self.assertFalse((ROOT / entry["original"]).exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -87,3 +87,16 @@ class SkillMetadataTests(unittest.TestCase):
 
     def test_missing_root_is_not_a_passing_audit(self):
         self.assertTrue(checker.check_metadata(self.root / "absent", None))
+
+    def test_conditional_reference_links_are_checked(self):
+        refs = self.skill / "references"
+        refs.mkdir()
+        (refs / "mode.md").write_text("[Missing resource](missing.md)\n")
+        self.assertTrue(any("broken bundled link" in p.message for p in self.problems()))
+
+    def test_existing_link_outside_package_is_not_portable(self):
+        outside = self.root / "shared.md"
+        outside.write_text("Repository-only resource\n")
+        (self.skill / "SKILL.md").write_text((self.skill / "SKILL.md").read_text() +
+                                             "\n[Shared](../../../shared.md)\n")
+        self.assertTrue(any("nonportable" in p.message for p in self.problems()))

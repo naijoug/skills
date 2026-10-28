@@ -176,16 +176,35 @@ def validate_frontmatter(skill_dir: Path) -> list[MetadataProblem]:
             problems.append(MetadataProblem(skill_dir, "SKILL.md name and skill.yaml id differ"))
         if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?", scalar_value(metadata_lines, "version") or ""):
             problems.append(MetadataProblem(skill_dir, "skill.yaml version must be semantic versioning"))
-    # Check actual Markdown links in instructions, not illustrative shell commands.
+    return problems
+
+
+def validate_bundled_links(skill_dir: Path) -> list[MetadataProblem]:
+    """Check conditional references too, including after copying a skill alone."""
+    problems = []
+    for source in sorted(skill_dir.rglob("*.md")):
+        problems.extend(validate_markdown_links(source, skill_dir))
+    return problems
+
+
+def validate_markdown_links(source: Path, skill_dir: Path) -> list[MetadataProblem]:
+    problems = []
     in_fence = False
-    for line in lines[lines.index("---", 1) + 1:]:
+    for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
         if line.lstrip().startswith(("```", "~~~")):
             in_fence = not in_fence
         if in_fence:
             continue
-        for target in re.findall(r"\]\(((?:references|scripts|assets)/[^\s)#]+)(?:#[^\s)]+)?\)", line):
-            if not (skill_dir / target).exists():
-                problems.append(MetadataProblem(skill_dir, f"broken bundled link: {target}"))
+        for target in re.findall(r"\]\(([^\s)]+)\)", line):
+            target = target.split("#", 1)[0]
+            if not target or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+                continue
+            resolved = (source.parent / target).resolve()
+            location = f"{source.relative_to(skill_dir)}:{number}"
+            if not resolved.is_relative_to(skill_dir.resolve()):
+                problems.append(MetadataProblem(skill_dir, f"nonportable bundled link at {location}: {target}"))
+            elif not resolved.exists():
+                problems.append(MetadataProblem(skill_dir, f"broken bundled link at {location}: {target}"))
     return problems
 
 
@@ -199,6 +218,7 @@ def check_metadata(skills_dir: Path, category: str | None) -> list[MetadataProbl
             continue
         problems.extend(validate_skill_yaml(skill_dir))
         problems.extend(validate_frontmatter(skill_dir))
+        problems.extend(validate_bundled_links(skill_dir))
         problems.extend(validate_openai_policy(skill_dir, category_for(skill_dir, skills_dir)))
         metadata = skill_dir / "skill.yaml"
         identity = scalar_value(metadata.read_text(encoding="utf-8").splitlines(), "id") if metadata.exists() else None

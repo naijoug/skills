@@ -25,13 +25,13 @@ Collect and organize daily AI hot topics into a concise report for quick review 
 
 | Mode | Trigger | Behavior |
 |------|---------|----------|
-| Manual | User asks for a digest | Use whatever sources are available; ask before fetching if unsure |
+| Manual | User asks for a digest | Use the requested scope and available sources; resolve material ambiguity only |
 | Scheduled (`mode=scheduled-sweep`) | Cron / launchd fires the skill with no user prompt | **Must run unattended**: use `WebSearch` (or equivalent) on the source list below; do not ask questions; save to disk |
 
 ## Suggested Workflow
 
-1. **Fetch signals** using `WebSearch` against the sources in *Data Sources* below. In scheduled mode, fetch all categories; in manual mode, ask the user if they want a narrower scope first.
-2. Deduplicate overlapping topics across sources.
+1. **Fetch signals** using `WebSearch` against the sources in *Data Sources* below. Use the requested period and interests; otherwise default to the past 24 hours in the user's timezone. Start with available primary sources without a scope-confirmation pause.
+2. Check publication time and event time against the requested window. Deduplicate overlapping topics; distinguish a new event from a new article about an old event.
 3. Group by category (product, research, tooling, industry, community).
 4. Summarize each item with why it matters.
 5. **Save to** `~/.daily-trending/<YYYY-MM-DD>.md` (override via `~/.daily-trending/config.yaml: output_dir`). Create the directory if missing.
@@ -44,7 +44,7 @@ For each topic, include:
 - `category`: product / paper / tooling / industry / community
 - `summary`: 1-3 sentence summary
 - `why_it_matters`: impact or relevance
-- `source`: link or source name
+- `source`: direct evidence link, event/publication time and collection time
 
 ## Data Sources (Examples)
 
@@ -66,7 +66,7 @@ For each topic, include:
 - **Category**: product / paper / tooling / industry / community
 - **Summary**: <1-3 sentence summary>
 - **Why it matters**: <impact or relevance>
-- **Source**: <link or source name>
+- **Source**: <direct link and event/publication time>
 
 ### 2. <Title>
 ...
@@ -75,6 +75,18 @@ For each topic, include:
 - Total items: <N>
 - By category: product(<n>), paper(<n>), tooling(<n>), industry(<n>), community(<n>)
 ```
+
+## Partial results and reruns
+
+If a source is inaccessible, continue with available evidence and state coverage
+gaps. Do not fill quotas with invented or stale news. A failed fetch is not proof
+that nothing happened. In unattended runs, record the limitation without asking
+a question.
+
+For a same-date rerun, read the existing digest and merge verified new items by
+source URL/event identity; preserve user annotations. Replace the final file only
+after the complete draft is ready. A partial failure must not overwrite a useful
+existing digest with an empty report.
 
 ## Quality Checklist
 

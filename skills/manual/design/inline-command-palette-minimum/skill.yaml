@@ -1,7 +1,7 @@
 id: ng-design-inline-command-palette-minimum
-version: 1.0.1
+version: 1.1.0
 title: Inline Command Palette Minimum
-summary: Add a small, testable inline command surface to an existing search field without fake commands or premature overlay architecture
+summary: Add a small inline command surface to an existing search field, with real action routing, keyboard access and observable feedback.
 kind: prompt_only
 tags:
   - design

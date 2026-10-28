@@ -1,7 +1,7 @@
 id: ng-review-handoff-receipt
-version: 1.1.0
-title: Task Handoff
-summary: Task handoff with optional change ownership and existing-session coordination
+version: 1.2.0
+title: Handoff and Evidence Reports
+summary: Prepare or review a task handoff or publishable audit report, preserving change ownership, evidence limits and private information.
 kind: prompt_only
 tags:
   - review
@@ -17,6 +17,10 @@ triggers:
     - scoped commit
     - session ledger
     - 任务交接
+    - audit report
+    - evidence ledger
+    - redaction
+    - 匿名案例
 compatibility:
   tools:
     - codex

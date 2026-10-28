@@ -1,6 +1,6 @@
 ---
 name: ng-review-handoff-receipt
-description: Prepare or receive a verifiable task handoff, including change ownership and coordination between existing sessions when needed.
+description: Prepare or review a task handoff or publishable audit report, preserving change ownership, evidence limits and private information.
 ---
 
 
@@ -11,6 +11,10 @@ what was verified, or which actions are authorized. Use a normal short response
 when there is no continuation risk; a ledger is not required for every edit.
 
 ## Choose the relevant detail
+
+- A report needs claim verification, redaction or a public-safe version: read
+  [evidence boundary](references/evidence-boundary.md). This mode also handles
+  audit reports without a task continuation. Publication is a separate action.
 
 - Dirty files, staged changes or a requested scoped commit: read
   [change ownership](references/change-ownership.md).

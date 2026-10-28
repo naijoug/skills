@@ -17,7 +17,7 @@ Use these prompts to test whether `skill-smith` triggers correctly.
 - The weekly-retro needs a better output format. (Skill name + output issue)
 - Fix the engineering skill; it gives answers too quickly in algorithm mode. (Behavior tuning for a skill)
 - Refine the teaching skill prompt. (Prompt refinement for a named skill)
-- The who-am-i skill is missing privacy checks; update it. (Gap + requested update)
+- The local gateway skill is missing log redaction; update it. (Gap + requested update)
 
 ## Negative / Near Miss
 

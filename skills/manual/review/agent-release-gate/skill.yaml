@@ -1,7 +1,7 @@
 id: ng-review-agent-release-gate
-version: 1.1.3
-title: Agent Release Gate
-summary: Assess Agent release evidence, authorization and applicable project controls for an auditable pass/warn/block decision
+version: 1.2.0
+title: Release Evidence Review
+summary: Assess release readiness or a public launch claim against versioned evidence, verified behavior and existing authorization. Use for release reviews, not routine deployment.
 kind: prompt_only
 tags:
   - review
@@ -22,6 +22,9 @@ triggers:
     - external publish gate
     - canonical review note
     - push guard
+    - public launch status
+    - deployment evidence
+    - public GO
 compatibility:
   tools:
     - codex

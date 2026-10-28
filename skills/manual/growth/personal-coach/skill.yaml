@@ -1,7 +1,7 @@
 id: ng-growth-personal-coach
-version: 1.1.0
+version: 1.2.0
 title: Personal Growth Coach
-summary: Provide scoped growth recommendations and optional roadmap tracking with mode-specific guidance loaded on demand
+summary: Plan technical growth, recommend practice, or review learning evidence and create capability cards. Use for requested coaching, not routine implementation.
 kind: prompt_only
 tags:
   - growth
@@ -23,6 +23,9 @@ triggers:
     - 年度规划
     - learning plan
     - skill assessment
+    - evidence card
+    - capability evidence
+    - 能力证据卡
 compatibility:
   tools:
     - codex
