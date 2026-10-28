@@ -1,28 +1,25 @@
-# Skills Manager 已迁往 Loom
+# Skills 管理功能归 Loom
 
-2026-10-25 用户明确将范围改为“只迁移管理功能，移除原项目的管理代码”；不再处理旧 Manager 数据。源码退役由此授权，不表示此前未完成的真实账号/桌面隔离验证已经通过。
+本仓库只维护 `skills/` 中的 19 个活动技能和必要说明；安装与管理使用 Loom。
+旧 Manager 应用、启动器、数据和根目录质量工具均不再保留。
 
-## 当前归属
+## 管理入口
 
-- 本仓库：技能内容、归档、元数据/routing 检查、技能自有脚本和模板。
-- Loom：来源发现与管理、详情、安装/更新/卸载、共享指令/wrapper、doctor、事务恢复、CLI/TUI/ng、四 provider 翻译及设置。
-- 已移除：独立 API/Web/Desktop/TUI、共享应用包、管理测试、工作区依赖、旧说明/计划，以及根目录专属启动/预览/打包入口。内容质量入口仍为 `bash scripts/skills-quality-check`。
-
-## 使用
-
-从本仓库显式提供技能目录给 Loom CLI；不要求相邻 Loom checkout：
+在 Loom 的 Settings → Skills 添加本地 `skills/` 目录，或使用已安装的 CLI：
 
 ```bash
 "/Applications/Loom.app/Contents/MacOS/loom-skills" list --skills-root "$PWD/skills" --json
 "/Applications/Loom.app/Contents/MacOS/loom-skills" tui --skills-root "$PWD/skills"
 ```
 
-也可在 Loom 的 Settings → Skills 添加本地目录。安装、翻译及恢复的细节见 Loom 仓库 `docs/skills-cli.md` 与迁移验收记录。旧 v1/TSV/未知归属继续拒绝覆盖，不提供旧数据导入、接管或回滚功能。
+这只是入口说明，不表示本轮验证了 Loom 的全部功能或外部账号。
+保留现有安装与凭据，不导入旧 Manager 数据，也不在本仓库重建应用或转发启动器。
 
-## 数据与证据边界
+## 历史与恢复
 
-技能/归档保留；唯一技能文档修改是修复已删除应用计划的参考链接，不改变技能行为。凭据、既有安装和未跟踪的 `.agents/`、skills-lock.json 保留。2026-10-26 按用户要求删除仓库内被忽略的 Manager 残留：`.skills-manager-data/` 旧库与仓库克隆、`.design/` 设计稿、`.output/` 生成图与发布记录、`.qa/` 设计 QA；本机未发现旧 Manager 安装或 app data。四个翻译 provider 真实账号实测继续 blocked；没有将合成测试当成真实模型通过。
+Manager 退役前源码可从 Git 提交 `0f864ee` 查看。2026-10-28 用户进一步选择
+只保留技能内容和必要文档，移除根目录 `archive`、`scripts`、`tests`。
+这些目录最后保存在 Git 提交 `1d23902`；旧迁移验证记录也可查看该版本。
 
-退役前源版本为 `0f864ee`，管理实现可从 Git 历史恢复；Loom 已交付基线为 `46af4ba`，随后 `b5eca66` 的旧数据预览按新范围撤下。删除前曾另存 Git bundle 和生成的管理构建产物，该临时备份已于 2026-10-26 按用户要求删除，Git 历史是唯一恢复来源；逐文件清单保留在 Loom 验收记录中。双仓最终提交、内容哈希与验证结果记录在 Loom 当日退役验收中。
-
-本轮验证：原仓及不含 Manager/Loom、屏蔽 Node/pnpm/cargo/tauri 的隔离内容副本均通过 32 项内容测试与 326 项 routing 管道用例。271 个技能/归档文件全部保留，唯一哈希变化为上述技能参考链接；归档字节与未跟踪文件保持不变。活动文档相对链接检查无失效项。
+当前内容验证方法见 [编写说明](skill-authoring.md)，不再调用已删除的根目录
+检查脚本。技能包自身需要的脚本仍保留，按相应技能说明执行。

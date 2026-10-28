@@ -2,8 +2,8 @@
 
 Personal collection of AI coding skills. Skills are classified by directory under `skills/`.
 
-Skills management is now maintained in Loom. This repository contains skill content,
-archives, and standalone quality tools only. The old Manager applications and
+Skills management is maintained in Loom. This repository contains active skill
+content and necessary documentation only. The old Manager applications and
 launchers have been removed; see [the retirement record](docs/skills-manager-migration.md).
 Old Manager data import and rollback are outside the current scope.
 
@@ -11,9 +11,7 @@ Old Manager data import and rollback are outside the current scope.
 
 ```text
 .
-├── scripts/          # Standalone content quality tools
 ├── docs/             # Authoring, migration and optional workflow references
-├── archive/skills/   # Disabled source packages; not installable entries
 └── skills/
     ├── auto/         # in-english, skill-smith
     ├── cron/         # daily-til, daily-trending, hourly-progress, weekly-retro
@@ -30,8 +28,8 @@ Old Manager data import and rollback are outside the current scope.
 The 2026-10-28 usability pass leaves **19 active skills**: three overlapping
 entries are merged into existing workflows, two generic writing/verification
 entries become optional documentation, and the unreliable personal-profile
-pipeline is disabled. Original sources remain recoverable under
-`archive/skills/2026-10-28/`. See the [current migration and usability report](docs/skills-consolidation-2026-10-28.md)
+pipeline is disabled. Historical sources are recoverable from Git commit
+`1d23902`; the root archives and quality tooling have been removed. See the [current migration and usability report](docs/skills-consolidation-2026-10-28.md)
 and the [earlier consolidation](docs/skills-consolidation-2026-10-15.md).
 
 ## Skill Categories
@@ -85,7 +83,7 @@ Recommended manual subdirectories:
 
 Use the Loom application or its bundled CLI for new/v2-managed installations.
 Run the following from this content repository. Point the variable at the installed
-binary (or an explicitly built Loom binary); content checks do not need Loom.
+binary (or an explicitly built Loom binary); authoring does not require a Loom source checkout.
 Existing v1/TSV installations remain protected; Loom does not adopt old Manager data.
 Use a fresh target for new managed installations. The scope and retired entrypoints are in
 [the migration record](docs/skills-manager-migration.md).
@@ -240,57 +238,28 @@ policy:
   allow_implicit_invocation: false
 ```
 
-Before publishing or committing a new manual skill, run the lightweight metadata
-check so Loom CLI `list` and slash-command installation do not fall back to
-blank titles or incomplete summaries. The check discovers directories containing
-either `SKILL.md` or `skill.yaml` and requires both files, so unfinished
-metadata-only skills cannot silently pass. Metadata needs non-empty `id`, `version`, `title`,
-`summary`, `kind`, `tags`, `triggers.keywords`, and `compatibility.tools`:
+Before publishing or committing a skill, check that metadata has non-empty `id`,
+`version`, `title`, `summary`, `kind`, `tags`, `triggers.keywords`, and
+`compatibility.tools`. Keep frontmatter `name` equal to the catalog ID, use a
+semantic version, and preserve manual invocation policy.
 
-```bash
-python3 scripts/quality/check-skill-metadata.py
-```
+Verify local links throughout the package, including conditional references.
+Resources needed at runtime must travel with the skill when installed by copy.
+Run a skill's own helper checks when its scripts change. Use `git diff --check`
+for whitespace only; it does not verify links or behavior.
 
-The checker verifies relative Markdown links throughout each package, including
-conditional references, and rejects links escaping the package so copy installs
-remain usable. It also requires manual skills to declare the explicit-only invocation
-policy as a boolean under `policy`, and checks frontmatter names, matching IDs,
-semantic versions, duplicate IDs and bundled Markdown links. Metadata uses the
-repository's block-style YAML subset (two-space indentation, scalars and block
-lists); this lightweight checker is not a general YAML parser.
+See [skill authoring guidance](docs/skill-authoring.md) for verification and routing
+examples. Root-level scripts, tests and archives were removed on 2026-10-28;
+there is no repository-wide quality runner to invoke. Skill-owned `scripts/`
+directories remain part of the packages that actually use them.
 
-Use [skill authoring guidance](docs/skill-authoring.md) for scope, completion criteria,
-conditional references and routing fixtures. Run the full local skill check with
-`bash scripts/skills-quality-check`; it does not start the application.
+## Local installations and history
 
-Use `--category all` when intentionally auditing auto and cron skills too.
+`.agents/` and `skills-lock.json` describe the retained project installation.
+Local reference clones, snapshots, uploads, Claude settings and old work logs
+have been cleaned from this checkout. Repository research remains in
+[reference notes](docs/ref.md), including the last local clone revisions.
 
-## Trigger Evaluation
-
-The routing tools evaluate capability selection among explicitly offered skill
-candidates. Host activation policy and end-to-end model task quality are separate
-checks. See [the evaluation contract](docs/skill-authoring.md#routing-evaluation).
-
-- Per-skill examples: `skills/**/references/trigger-examples.md`
-- Export + scoring: `scripts/quality/trigger_examples_tool.py`
-- Runner: `scripts/quality/run_trigger_eval.sh`
-- HTML report: `scripts/quality/trigger_eval_report.py`
-
-```bash
-# Smoke test (perfect predictor)
-./scripts/quality/run_trigger_eval.sh --mode perfect --no-details
-
-# Include non-manual skills in dataset when needed
-python3 ./scripts/quality/trigger_examples_tool.py --include-non-manual summary
-
-# Fail if a skill has no routing examples
-python3 ./scripts/quality/trigger_examples_tool.py --include-non-manual --require-coverage summary
-
-# Custom predictor
-./scripts/quality/run_trigger_eval.sh --mode custom \
-  --predict-cmd 'python3 "$ROOT_DIR/scripts/quality/predictor_adapter_template.py" --input "$CASES_FILE" --output "$PREDS_FILE"'
-```
-
-`perfect` reads the answer labels to test the scorer. The supplied custom adapter
-uses demonstration keywords; neither measures a model. Real predictors receive
-blind `id`/`prompt` records plus `CATALOG_FILE`, and must not inspect gold examples.
+The 19 active packages live under `skills/`. Earlier sources and validation tools
+can be inspected in commit `1d23902` without restoring their directories. See the
+[current consolidation record](docs/skills-consolidation-2026-10-28.md).

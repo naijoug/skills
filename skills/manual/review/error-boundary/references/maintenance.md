@@ -10,7 +10,8 @@ semantic review criteria in `must_mention` / `must_avoid`; these are rubric idea
 not exact output strings.
 
 Run `python3 scripts/validate_error_boundary_skill.py` for resource presence and
-fixture schema. The repository quality suite checks metadata and bundled links.
+fixture schema. Inspect metadata and bundled links separately; there is no
+repository-wide quality suite.
 Equivalent headings or prose may change without failing a string-presence test.
 
 Run `python3 scripts/dry_run_routing_cases.py --json --output <artifact.json>` for

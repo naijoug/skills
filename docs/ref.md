@@ -2,7 +2,9 @@
 
 - Topic: `Open-source skills libraries and marketplaces for Codex / Claude Code / cross-agent workflows`
 - Generated: `2026-04-23`
-- Scope: `GitHub discovery + local shallow clones completed under .ref/repos/`
+- Scope: historical repository research; local clones removed on 2026-10-28.
+- The paths below are optional reconstruction locations, not existing directories.
+- Repository observations are historical, not a fresh upstream audit.
 
 ## Search Queries
 
@@ -26,7 +28,7 @@
 
 ## Open Source Projects
 
-| Project | Link | Local Path | Why Selected |
+| Project | Link | Optional Clone Path | Why Selected |
 | --- | --- | --- | --- |
 | `openai/skills` | https://github.com/openai/skills | `.ref/repos/openai-skills` | Official Codex baseline: install/distribution patterns, curated/system split. |
 | `anthropics/skills` | https://github.com/anthropics/skills | `.ref/repos/anthropics-skills` | Official Claude baseline: examples, spec, template, and skill-creator patterns. |
@@ -37,11 +39,28 @@
 | `trailofbits/skills` | https://github.com/trailofbits/skills | `.ref/repos/trailofbits-skills` | Strong example of plugin-first repo with a Codex compatibility bridge and validation rules. |
 | `ComposioHQ/awesome-codex-skills` | https://github.com/ComposioHQ/awesome-codex-skills | `.ref/repos/composio-awesome-codex-skills` | Codex-native skill catalog plus installer/creator helpers and many automation-oriented examples. |
 
+## Removed clone revisions
+
+These are the local HEAD revisions captured before cleanup. Clone only a needed
+repository into a temporary/reference workspace; do not restore every clone by default.
+Remote availability of these revisions was not checked during cleanup.
+
+| Clone | Last local HEAD |
+| --- | --- |
+| `akiojin-skills` | `4f72afeb9efb9520a7a02afb9e23fba2dbe0ffa1` |
+| `alirezarezvani-claude-skills` | `f567c61def3fb86046d7242b4bf27fceb63ad8b4` |
+| `anthropics-skills` | `b9e19e6f44773509fbdd7001d77ff41a49a486c1` |
+| `composio-awesome-codex-skills` | `fbcefbcb678f619b722b8e5e621acf5b3f66207c` |
+| `mxyhi-ok-skills` | `b49c4a7a992d4d74995852dc07fc17b32518fc0e` |
+| `openai-skills` | `30444aed500c00c85294d12074f6e3ee794f808a` |
+| `secondsky-claude-skills` | `88da5ffe9767d2b75bd5a5545165ca4bcd868168` |
+| `trailofbits-skills` | `e8cc5baf9329ccb491bfa200e82eacbac83b1ead` |
+
 ## Repo Notes
 
 ### `openai/skills`
 
-- Local path: `.ref/repos/openai-skills`
+- Optional clone path: `.ref/repos/openai-skills`
 - Coverage: official Codex-oriented distribution repo rather than one giant community bundle.
 - Key files/modules:
   - `README.md`
@@ -58,7 +77,7 @@
 
 ### `anthropics/skills`
 
-- Local path: `.ref/repos/anthropics-skills`
+- Optional clone path: `.ref/repos/anthropics-skills`
 - Coverage: official Claude examples, spec, template, and skill-creation guidance.
 - Key files/modules:
   - `README.md`
@@ -76,7 +95,7 @@
 
 ### `alirezarezvani/claude-skills`
 
-- Local path: `.ref/repos/alirezarezvani-claude-skills`
+- Optional clone path: `.ref/repos/alirezarezvani-claude-skills`
 - Coverage: very large cross-platform library spanning engineering, product, marketing, finance, personas, and commands.
 - Key files/modules:
   - `README.md`
@@ -94,7 +113,7 @@
 
 ### `secondsky/claude-skills`
 
-- Local path: `.ref/repos/secondsky-claude-skills`
+- Optional clone path: `.ref/repos/secondsky-claude-skills`
 - Coverage: 170+ plugin-style skills focused on frontend, Cloudflare, AI SDKs, API design, security, and testing.
 - Key files/modules:
   - `README.md`
@@ -112,7 +131,7 @@
 
 ### `mxyhi/ok-skills`
 
-- Local path: `.ref/repos/mxyhi-ok-skills`
+- Optional clone path: `.ref/repos/mxyhi-ok-skills`
 - Coverage: smaller curated cross-agent pack with practical skills, vendored skill packs, and direct AGENTS.md usage.
 - Key files/modules:
   - `README.md`
@@ -130,7 +149,7 @@
 
 ### `akiojin/skills`
 
-- Local path: `.ref/repos/akiojin-skills`
+- Optional clone path: `.ref/repos/akiojin-skills`
 - Coverage: compact repo centered on Claude plugins, Codex packaging, GitHub workflows, Spec Kit, Draw.io, and CLI UI design.
 - Key files/modules:
   - `README.md`
@@ -148,7 +167,7 @@
 
 ### `trailofbits/skills`
 
-- Local path: `.ref/repos/trailofbits-skills`
+- Optional clone path: `.ref/repos/trailofbits-skills`
 - Coverage: security-heavy marketplace with strong internal standards and a Codex bridge.
 - Key files/modules:
   - `README.md`
@@ -166,7 +185,7 @@
 
 ### `ComposioHQ/awesome-codex-skills`
 
-- Local path: `.ref/repos/composio-awesome-codex-skills`
+- Optional clone path: `.ref/repos/composio-awesome-codex-skills`
 - Coverage: Codex-oriented catalog plus a very large automation-heavy subtree.
 - Key files/modules:
   - `README.md`
@@ -203,8 +222,8 @@
   - It is already cleaner than the heavier marketplace/plugin trees and works well with the Loom Skills CLI.
 - Add provenance metadata when importing or adapting upstream skills.
   - At minimum: upstream URL, imported commit/date, and whether the local copy is forked or mirrored.
-- Add a repo validation script once the skill count grows further.
-  - Check for `SKILL.md`, `skill.yaml`, `references/trigger-examples.md`, and maybe enforce frontmatter/description length.
+- Keep verification proportional to this content-only repository.
+  - Inspect metadata, package-local references and changed skill-owned helpers using `docs/skill-authoring.md`; root quality tooling has been removed.
 - Borrow the "meta-skill for maintaining the skill repo" idea.
   - `akiojin/skills` and `anthropics/skills` both show the value of a dedicated authoring/maintenance workflow.
 - Only build a multi-tool export layer if distribution becomes a real goal.

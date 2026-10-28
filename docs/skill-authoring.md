@@ -18,7 +18,7 @@ every repository edit.
 | `skill.yaml` | Repository catalog ID, version, title, summary, tags and compatibility |
 | `agents/openai.yaml` | Codex invocation policy and optional UI metadata |
 | `inject.md` | Short auto-skill instruction, synchronized by the CLI/TUI linker |
-| `references/trigger-examples.md` | Routing fixtures discovered by the evaluator; not a runtime prerequisite |
+| `references/trigger-examples.md` | Representative selection examples; not a runtime prerequisite |
 
 Keep `name` and `id` identical. The README includes the complete metadata shape.
 Use a patch version for compatible fixes or fixture updates, and a minor version
@@ -67,44 +67,33 @@ Positive cases default to selecting their source skill. Negative cases default t
 - "What is two plus two?" <!-- eval: {"route":"none"} -->
 ```
 
-The export contains only opaque `id` and `prompt` by default. `--with-labels` is for
-the scorer's own smoke test and dataset inspection. Real predictors should receive
-only the blind export and candidate catalog, not paths, answer annotations or the
-gold dataset. Return one JSONL record per input:
-
-```json
-{"id":"<opaque input id>","predicted":["ng-plan-create"],"decision":"select"}
-```
-
-The scorer rejects unknown or duplicate identities and malformed decisions.
-`--fail-on-miss` fails on incorrect, extra or missing decisions. Exact routing
-accuracy includes all routes; positive recall alone can hide unwanted extra skills.
-Near-miss acceptance leaves the correctness of alternative choices unspecified;
-use an explicit `select`, `none` or `clarify` label for stronger assertions.
+The repository no longer bundles an exporter, scorer or model harness. The case
+annotations remain useful expectations for manual review or an externally supplied
+evaluator. Give a real predictor blind prompts and candidate descriptions, not
+the gold labels. Check both extra and missing selections, including near misses
+and clarification cases; positive recall alone is insufficient.
 
 ## Verification
 
-```bash
-bash scripts/skills-quality-check
-```
+There is no root quality script or test directory. Match checks to the change:
 
-The metadata checker discovers directories containing either `SKILL.md` or
-`skill.yaml` and requires both files, including the invocation policy for manual
-skills. A metadata-only draft in `skills/` fails validation rather than being
-silently omitted.
-
-The full check runs metadata and package-local link checks, copy-install validation,
-disposable-fixture regression tests for active helpers, the error-boundary
-package checks, coverage checks, and the perfect-predictor scorer smoke. It does
-not access production, require an API key, or start a preview. Manager application
-changes and their tests belong to Loom; this repository only checks content and
-quality tooling. See the [retirement record](skills-manager-migration.md).
+- Inspect `SKILL.md` and `skill.yaml` together: nonempty discovery text, matching
+  unique name/id, semantic version and complete catalog fields.
+- Manual skills retain `policy.allow_implicit_invocation: false` as a YAML boolean.
+- Resolve relative links from the containing file throughout the package. Runtime
+  references must remain inside the skill so a copy installation is usable.
+- Review changed routing examples for scope, redirects and near misses. Examples
+  and deterministic heuristics do not prove a model will make the right decision.
+- If a skill has executable helpers, run its documented check or a bounded test in
+  a disposable directory. Do not use real accounts to simulate a successful run.
+- Inspect the diff and run `git diff --check` for whitespace; state any behavior
+  that was not tested. Do not recreate a root testing framework for a content edit.
 
 For model comparisons, keep the model, reasoning settings, inputs, tools and
 mandatory host constraints fixed. Compare no optional skill, the current skill,
 and the revised skill on representative tasks. Record actual completion, unwanted
-questions, tool calls, time and available token usage. A score from perfect or
-keyword-demo predicts none of those outcomes; do not label it a model evaluation.
+questions, tool calls, time and available token usage. A perfect or keyword-demo
+prediction is not evidence of those outcomes.
 
 ## Optional task references
 
@@ -138,13 +127,14 @@ Codex policy fields are documented in
 These conventions were reviewed on 2026-09-20; model-specific API settings are
 outside this skill-authoring change.
 
-## Active and archived skills
+## Active skills and historical sources
 
 Only `skills/` is the active collection. See
 [the current consolidation map](skills-consolidation-2026-10-28.md) for disabled and merged
-IDs. Archived packages keep their original bytes under `archive/skills/` with
-`SKILL.md.disabled` and `skill.yaml.disabled` filenames so recursive importers do
-not rediscover them. Do not add new runtime dependencies on archived packages.
+IDs. The root archive and repository-wide quality tooling were removed by user
+request. Historical packages, manifests and tests are available in Git commit
+`1d23902`; they are not runtime dependencies. Do not restore retired entries or
+recreate archive/tooling directories unless explicitly requested.
 
 For a suspected command hang, use [bounded probes](diagnostics/bounded-probes.md).
 For cwd/source-vs-dist discrepancies, use
