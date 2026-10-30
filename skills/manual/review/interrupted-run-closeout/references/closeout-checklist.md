@@ -1,0 +1,60 @@
+# Closeout Checklist
+
+One entry per recurring situation. Read the row that matches the claim type in
+front of you; do not read the whole file before starting.
+
+## A. Quoted primary sources
+
+Leftover quotes books, chronicles, wikisource pages, or API docs verbatim and
+claims they were checked against the original.
+
+1. Fetch the original page this run (do not trust cached or converted views;
+   a simplified-Chinese conversion URL will miss traditional-character quotes —
+   fetch the original orthography).
+2. Normalize whitespace on both sides, then exact-substring compare every quote.
+   Print first-diff position for each miss.
+3. Negative control: fabricate one plausible-but-wrong quote and confirm the
+   comparison rejects it. Without this, a matcher bug looks like "all verified".
+4. Attribution claims ("these exact two characters are from source X") need the
+   same check on source X specifically; a quote existing in the novel does not
+   prove the chronicle used those characters.
+5. Search the whole source for key terms when the claim is an absence ("the
+   book never says X") — count occurrences, not spots you remember.
+
+## B. Script, audit, or release-gate results
+
+Leftover says a script, audit, or readiness gate "passes / all green / N items
+ok".
+
+1. Rerun the script and the gate yourself; read the itemized output, not just
+   the exit code.
+2. If the check could pass vacuously (empty input, wrong book selected,
+   matcher always true), inject a known defect into a disposable copy and
+   confirm the check fails. The S11-style injected-overflow-table pattern.
+3. If the leftover renamed or generalized a script, grep the repo for the old
+   name: remaining hits must be explicit historical mentions, not live calls.
+
+## C. Catalog / README / ledger consistency
+
+Leftover claims "catalog row added / event pool drained / ledger synced".
+
+1. Diff the catalog or ledger for the claimed row; a claim without its row is
+   a finding to fix, not a note to add.
+2. Resolve every new link target to an existing file.
+3. Grep for stale status wording ("candidate 045") that the new artifact
+   supersedes.
+
+## D. Boundary claims about downstream artifacts
+
+Leftover claims "story text / downstream files keep their current wording".
+
+1. Open each affected downstream file and re-check its statements against the
+   new verified finding; list each one as compatible or needing an edit.
+2. A downstream file is only compatible if its specific numbers, attributions,
+   and hedges survive the new finding.
+
+## When to stop expanding
+
+Closeout covers the leftover's claims and their direct consistency surface.
+Once claims are re-verified, defects fixed, and ledgers synced, stop; do not
+grow the round into new feature work on the same repo.

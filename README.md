@@ -20,12 +20,14 @@ Old Manager data import and rollback are outside the current scope.
         ├── growth/   # engineering, income-asset-validation, personal-coach
         ├── plan/     # create
         ├── review/   # agent-preflight-script-test, agent-release-gate,
-        │             # error-boundary, handoff-receipt
+        │             # error-boundary, handoff-receipt, interrupted-run-closeout
         └── tool/     # debug-loom, openclaw, ref
 ```
 
 
-The 2026-10-28 usability pass leaves **19 active skills**: three overlapping
+The 2026-10-28 usability pass leaves **19 active skills**; the 2026-10-30
+closeout-practice extraction adds `interrupted-run-closeout` (**20 active
+skills**). Three overlapping
 entries are merged into existing workflows, two generic writing/verification
 entries become optional documentation, and the unreliable personal-profile
 pipeline is disabled. Historical sources are recoverable from Git commit
@@ -260,6 +262,6 @@ Local reference clones, snapshots, uploads, Claude settings and old work logs
 have been cleaned from this checkout. Repository research remains in
 [reference notes](docs/ref.md), including the last local clone revisions.
 
-The 19 active packages live under `skills/`. Earlier sources and validation tools
+The 20 active packages live under `skills/`. Earlier sources and validation tools
 can be inspected in commit `1d23902` without restoring their directories. See the
 [current consolidation record](docs/skills-consolidation-2026-10-28.md).

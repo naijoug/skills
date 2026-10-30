@@ -1,0 +1,34 @@
+id: ng-review-interrupted-run-closeout
+version: 1.0.0
+title: Interrupted Run Closeout
+summary: Independently verify, correct, and commit finished-looking leftovers from an interrupted agent run before treating them as done. Use for fresh uncommitted artifacts with unverified self-assessed claims.
+kind: prompt_only
+tags:
+  - review
+  - closeout
+  - verification
+  - uncommitted-work
+  - negative-control
+triggers:
+  keywords:
+    - interrupted run
+    - closeout leftover
+    - unverified claims
+    - redo verification
+    - negative control
+    - claim verification before commit
+    - fresh mtime uncommitted
+    - 中断收口
+    - 未提交遗留
+    - 复核声称
+    - 阴性对照
+    - 收口中断轮次
+compatibility:
+  tools:
+    - codex
+    - claude-code
+    - cursor
+    - vscode
+    - amp
+    - trae
+    - antigravity
