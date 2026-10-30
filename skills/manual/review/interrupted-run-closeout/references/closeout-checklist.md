@@ -42,7 +42,12 @@ Leftover claims "catalog row added / event pool drained / ledger synced".
    a finding to fix, not a note to add.
 2. Resolve every new link target to an existing file.
 3. Grep for stale status wording ("candidate 045") that the new artifact
-   supersedes.
+   supersedes — including outside the diff's hunks: summaries, version tables,
+   and nav lines near the top of files often restate ranges the diff touched
+   elsewhere ("S1–S10" surviving an S11 round is the canonical miss).
+4. Cross-file echoes: when an episode becomes final, other files' "next
+   episode" nav lines and per-episode notes may still describe it as a
+   pending candidate; grep the series directory, not just the changed file.
 
 ## D. Boundary claims about downstream artifacts
 
