@@ -65,7 +65,10 @@ claims they were checked against the original.
     episodes or repeating an earlier figure (005 claimed 2540 vs 2666 on a
     same-rule recount, a 126-character drift). A series-level claim built on
     mixed-caliber counts inherits the drift; state the caliber with the
-    number.
+    number. Repeat offenders are estimates written into notes first and
+    measured later (a 4670 estimate vs 5099 measured, then a 4060 estimate
+    vs 3240 measured, both inside the 010-011 chain): measure first, then
+    write the number.
 13. Nested pipes inside a template break "keep last parameter" cleaning —
     but only when substitution order is wrong. A wikisource annotation
     template (`{{*|謝承《[[八家後漢書#謝承|後漢書]]》曰：…}}`) contains wikilinks
@@ -111,7 +114,11 @@ claims they were checked against the original.
     Rule: quotes added while drafting may not be written from memory; copy
     from the fetched page, then spot-check the changed spans at codepoint
     level (count the expected character in the file) — a visual diff check
-    already let one fuzzy-patch fix re-introduce a wrong lookalike.
+    already let one fuzzy-patch fix re-introduce a wrong lookalike. The
+    prep phase is not immune when it stops copying: one prep round
+    reconstructed 「漢壽亭侯關雲長之印」 from memory where the page only says
+    鑄印送關公 — the rule covers every quote written without the page in
+    front of you.
 17. A language-variant conversion URL silently rewrites the source even when
     the output script matches what you want. A zh-hant render of a
     traditional page converted 并諸郡 → 並諸郡 (variant normalization of 并),
@@ -132,6 +139,36 @@ claims they were checked against the original.
     short quotes (<= ~8 characters) need a scene/location check, not just a
     substring hit; when narrating "X did Y at Z", quote the sentence that
     contains Z, or drop the quotes and paraphrase.
+
+19. An attribution label ("the chronicle says", "novel text") attached to a
+    quote is itself a claim, same as the quote text. One episode drafted
+    「操愕然而悔」 labeled as chronicle wording when it is novel prose (the
+    chronicle has no such scene), and credited 「帝命為偏將軍」 to Cao Cao
+    when the novel page reads the emperor issued the appointment (the
+    chronicle's 曹公禽羽以歸，拜為偏將軍 is the same appointment from the
+    other side). Rule: when the label says source X, re-check both the
+    wording and the attribution on the fetched page for X before the label
+    stands; a correct quote with a wrong label is still a defect.
+
+20. Chapter-title (回目) quotes live in the page's heading layer, which the
+    text extractor does not cover: a txt-corpus grep for the title string
+    「袁本初敗兵折將 關雲長掛印封金」 returns zero while the raw HTML holds it
+    as a `<b>…</b>` heading. A verifier built on extracted txt can never hit
+    such a quote, so ruling it a transcription error is wrong. When a MISS
+    involves a chapter/section title, check the raw page directly before
+    judging; note the heading-layer provenance in the episode instead of
+    moving the quote.
+
+21. A fix script written in a previous round but never executed is a live
+    defect, not a pending nicety. One round found novel26's two letters (the
+    resignation letter 辞曹书 and the reply) missing from the extracted txt
+    and pre-wrote fix_extract_011.py; the next round then drafted the 011
+    prep against the still-broken pages — had the draft quoted those
+    letters, every quote would have been unverifiable, a tangle surfacing
+    one round late. Rule: a repair script created for a source corpus must
+    be run and its output reconciled (block count + key strings) before any
+    drafting that quotes from that corpus; "the script exists" is not "the
+    corpus is fixed".
 
 ## B. Script, audit, or release-gate results
 
@@ -160,6 +197,15 @@ Leftover claims "catalog row added / event pool drained / ledger synced".
 4. Cross-file echoes: when an episode becomes final, other files' "next
    episode" nav lines and per-episode notes may still describe it as a
    pending candidate; grep the series directory, not just the changed file.
+5. The ledger (底账) is the single record for episode scope: when a prep
+   draft's coverage line ("the 挂印封金 episode runs through the north-gate
+   exit") collides with the ledger's episode boundaries (011 挂印封金 / 012
+   过五关), rule on the split before drafting, follow the ledger, and leave
+   a correction note in the draft — do not draft on the conflicting scope.
+   The same episode chain also had a "next episode: 《关羽暂住曹营》" pointer
+   (episode 010's title) written into episode 008's teaser, contradicting
+   both the ledger row and the same file's own "衔接" note; keep a loop over
+   all "下集：《》" pointers in every closeout.
 
 ## D. Boundary claims about downstream artifacts
 
