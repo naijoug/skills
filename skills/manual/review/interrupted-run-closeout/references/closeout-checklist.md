@@ -98,11 +98,29 @@ claims they were checked against the original.
     Sima Qian rebuke + the rescuer's lament) is not one claim but N: check
     every element against Y itself — one run attributed all three to a
     谢承 annotation that carried only the rebuke, while the lament lived in
-    a different book (范晔's biography) in different wording
+    different book (范晔's biography) in different wording
     (「王公其不長世乎…其能久乎」 vs the novel's 「王允其無後乎…豈能久乎」).
     Source pointers inside the claim ("hhs66 para103") are claims too:
     resolve them — the passage was in 卷60下, and 卷66 (the 王允 biography)
     never mentions 蔡邕 at all.
+16. Transcription errors cluster in the drafting phase, not the prep phase.
+    A prep round that copies quotes verbatim from fetched pages produced zero
+    slips across seven episodes, while the very next drafting round —
+    reconstructing new quotes from reading memory — produced three in one
+    episode (an inserted 工 in 睜開丹鳳眼, 樽 written 尊, 歸 written 歲).
+    Rule: quotes added while drafting may not be written from memory; copy
+    from the fetched page, then spot-check the changed spans at codepoint
+    level (count the expected character in the file) — a visual diff check
+    already let one fuzzy-patch fix re-introduce a wrong lookalike.
+17. A language-variant conversion URL silently rewrites the source even when
+    the output script matches what you want. A zh-hant render of a
+    traditional page converted 并諸郡 → 並諸郡 (variant normalization of 并),
+    and because the verifier's t2s normalization maps both 并 and 並 to 并,
+    every quote still "hits" — the matcher cannot see that the archived page
+    no longer reproduces the original orthography. Fetch the original page
+    (no /zh-hant/ path segment), and when a converted copy must be used,
+    diff its extracted body against the original once before trusting it as
+    a quote source.
 
 ## B. Script, audit, or release-gate results
 
