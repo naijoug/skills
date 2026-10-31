@@ -27,6 +27,21 @@ claims they were checked against the original.
 7. When a claimed wikisource chapter URL 404s, try the zero-padded volume form
    before concluding the source is missing (卷6 fails, 卷06 hits). A MISS from
    URL shape is a fetch error, not a verification result.
+8. A leftover drafted in one orthography that quotes sources in another
+   (simplified-Chinese draft quoting traditional-character pages) carries
+   systematic transcription slips on homophones and near-form characters
+   (瓚/甕, 震/鎮, 子/孑, 罔/罏). Eyeballing misses them; only the exact-
+   substring comparison catches the run. A variant note inside the leftover
+   ("the actual page uses X") explaining away a wrong character is a
+   rationalization flag: verify the variant against the fetched page before
+   trusting it — one run fabricated the variant to justify its own typo.
+9. When a quote MISSes, suspect the cleaner before the quote. A normalizer
+   bug that deletes or keeps content — templates stripped wholesale with
+   their text (`{{ProperNoun|堅}}`), wikilinks left unstripped
+   (`[[w:target|display]]`), conversion markers (`-{於}-`) — yields false
+   MISSes at a rate comparable to genuine quote errors. Fix the cleaner on
+   the missing span and re-run; a MISS caused by cleaning is a method error,
+   not a verification result.
 
 ## B. Script, audit, or release-gate results
 
