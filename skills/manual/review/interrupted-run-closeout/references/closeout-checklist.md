@@ -20,6 +20,13 @@ claims they were checked against the original.
    prove the chronicle used those characters.
 5. Search the whole source for key terms when the claim is an absence ("the
    book never says X") — count occurrences, not spots you remember.
+6. Recount the source-page list yourself. A closing line that says "N source
+   pages" is itself a claim: quotes hiding in footnotes, tables, and
+   cross-reference rows (e.g. a Pei Songzhi annotation or a difference table)
+   add pages the list missed ("9 pages" vs the actual 10).
+7. When a claimed wikisource chapter URL 404s, try the zero-padded volume form
+   before concluding the source is missing (卷6 fails, 卷06 hits). A MISS from
+   URL shape is a fetch error, not a verification result.
 
 ## B. Script, audit, or release-gate results
 
