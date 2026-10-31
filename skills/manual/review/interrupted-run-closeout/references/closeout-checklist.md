@@ -42,6 +42,27 @@ claims they were checked against the original.
    MISSes at a rate comparable to genuine quote errors. Fix the cleaner on
    the missing span and re-run; a MISS caused by cleaning is a method error,
    not a verification result.
+10. Orthography converters (opencc etc.) have systematic blind spots that
+    masquerade as transcription errors: variant codepoints they leave
+    untouched (衞 U+885E stays 衞 while 衛 U+885B converts to 卫),
+    phrase-dictionary one-way conversions (蕩覆 → 荡复, so a draft writing
+    荡覆 MISSes), and asymmetric pairs (著 never becomes 着 under t2s).
+    A MISS on a quote containing such characters is a converter gap until
+    proven otherwise: add the equivalence class to both sides of the
+    comparison and re-run before touching the quote text.
+11. In-draft emphasis quotes break the extractor. A single-word curved quote
+    in the prose (“君”) unbalances the quote-pairing regex, and the extractor
+    then swallows whole paragraphs as one giant “quote”, littering the run
+    with fragment MISSes. When the extracted count looks wrong or MISSes
+    cluster as oversized fragments, suspect extractor pairing first; keep
+    one quote style for source citations (e.g. 「」) and a different one for
+    modern emphasis.
+12. Word-count and duration claims (“约 N 字”) are measurements: re-measure
+    with the same script and the same counting rule before comparing
+    episodes or repeating an earlier figure (005 claimed 2540 vs 2666 on a
+    same-rule recount, a 126-character drift). A series-level claim built on
+    mixed-caliber counts inherits the drift; state the caliber with the
+    number.
 
 ## B. Script, audit, or release-gate results
 
