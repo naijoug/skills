@@ -63,6 +63,23 @@ claims they were checked against the original.
     same-rule recount, a 126-character drift). A series-level claim built on
     mixed-caliber counts inherits the drift; state the caliber with the
     number.
+13. Nested pipes inside a template break "keep last parameter" cleaning —
+    but only when substitution order is wrong. A wikisource annotation
+    template (`{{*|謝承《[[八家後漢書#謝承|後漢書]]》曰：…}}`) contains wikilinks
+    whose own pipes pre-split the body: a single-pass re-implementation that
+    runs template-keep before flattening wikilinks gets
+    `split('|')[-1]` = only the text after the LAST pipe (a trailing
+    張璠《漢紀》 paragraph), silently dropping the rest of the annotation —
+    quotes in the dropped span ("斯殆謝承之妄記也") then MISS on the
+    keep-side while the strip-side deletes the whole template: a double
+    MISS that looks like a transcription error but is a cleaner-order bug.
+    An iterative cleaner that flattens wikilinks before template
+    substitution is immune. Before ruling such a MISS, flatten nested
+    wikilinks inside the template first, then split on top-level pipes;
+    re-run, and confirm with a raw-substring check on the unmodified
+    source (one run confirmed bug and fix this way: same quote MISS → HIT
+    with zero quote-text changes — and the "official" verifier had been
+    right all along; the bug was in the re-implementation).
 
 ## B. Script, audit, or release-gate results
 
