@@ -53,10 +53,13 @@ claims they were checked against the original.
 11. In-draft emphasis quotes break the extractor. A single-word curved quote
     in the prose (“君”) unbalances the quote-pairing regex, and the extractor
     then swallows whole paragraphs as one giant “quote”, littering the run
-    with fragment MISSes. When the extracted count looks wrong or MISSes
-    cluster as oversized fragments, suspect extractor pairing first; keep
-    one quote style for source citations (e.g. 「」) and a different one for
-    modern emphasis.
+    with fragment MISSes. A minimum-length guard in the regex
+    (`"([^"\n]{2,})")` makes it worse from the other side: single-character
+    quoted words (宣“诏”， 一个“口”字) are silently skipped yet still open a
+    pairing context, so boundaries drift the same way. When the extracted
+    count looks wrong or MISSes cluster as oversized prose fragments, check
+    the pairing first; keep one quote style for source citations (e.g. 「」)
+    and a different one for modern emphasis.
 12. Word-count and duration claims (“约 N 字”) are measurements: re-measure
     with the same script and the same counting rule before comparing
     episodes or repeating an earlier figure (005 claimed 2540 vs 2666 on a
@@ -80,6 +83,26 @@ claims they were checked against the original.
     source (one run confirmed bug and fix this way: same quote MISS → HIT
     with zero quote-text changes — and the "official" verifier had been
     right all along; the bug was in the re-implementation).
+14. A verifier run against a directory glob can verify quotes against its
+    own previous output. Verification logs written into the source-page
+    directory (`v_run.txt` beside the fetched pages) get picked up by
+    `glob('*.txt')` as "source pages"; the log contains the draft's own
+    text, so every quote "hits" — one rerun reported 132/133 OK against a
+    log while the honest rerun (logs excluded) found 111. This is the
+    false-OK direction and is worse than a false MISS: it certifies
+    unverified text. Exclude run artifacts from the source glob by
+    extension or subdir, and sanity-check page counts against the claimed
+    source-page list (item 6) before trusting a sudden all-green.
+15. Attribution chains are per-element claims. "The novel inherits X from
+    source Y" listing several elements (weeping-over-the-corpse + the
+    Sima Qian rebuke + the rescuer's lament) is not one claim but N: check
+    every element against Y itself — one run attributed all three to a
+    谢承 annotation that carried only the rebuke, while the lament lived in
+    a different book (范晔's biography) in different wording
+    (「王公其不長世乎…其能久乎」 vs the novel's 「王允其無後乎…豈能久乎」).
+    Source pointers inside the claim ("hhs66 para103") are claims too:
+    resolve them — the passage was in 卷60下, and 卷66 (the 王允 biography)
+    never mentions 蔡邕 at all.
 
 ## B. Script, audit, or release-gate results
 
