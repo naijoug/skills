@@ -122,6 +122,17 @@ claims they were checked against the original.
     diff its extracted body against the original once before trusting it as
     a quote source.
 
+18. A green verifier can mask a context-mismatched quote: the substring hits a
+    page, but from the wrong scene. In episode 009 the drafted line quoted
+    「遂起二十萬大軍」 for the 黎陽 standoff, but that exact string only occurs
+    in the 東征 passage of a later chapter (novel24); the 黎陽 source reads
+    「操卻自引大軍二十萬，進黎陽，拒袁紹」 (novel22). The matcher reported OK
+    because the four-character substring existed somewhere in the twelve-page
+    corpus. Rule: a quote is verified only when its anchor scene matches —
+    short quotes (<= ~8 characters) need a scene/location check, not just a
+    substring hit; when narrating "X did Y at Z", quote the sentence that
+    contains Z, or drop the quotes and paraphrase.
+
 ## B. Script, audit, or release-gate results
 
 Leftover says a script, audit, or readiness gate "passes / all green / N items
