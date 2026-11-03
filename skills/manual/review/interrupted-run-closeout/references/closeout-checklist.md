@@ -30,7 +30,10 @@ claims they were checked against the original.
 8. A leftover drafted in one orthography that quotes sources in another
    (simplified-Chinese draft quoting traditional-character pages) carries
    systematic transcription slips on homophones and near-form characters
-   (瓚/甕, 震/鎮, 子/孑, 罔/罏). Eyeballing misses them; only the exact-
+   (瓚/甕, 震/鎮, 子/孑, 罔/罏; one six-episode chain added 鄺→鄴,
+   琅→瑯, 斷→斬, 詔→詣, 蕪→蕢, 猷→猶 — near-form pairs keep recurring
+   regardless of drafter care, so treat them as a standing hazard class,
+   not one-off typos). Eyeballing misses them; only the exact-
    substring comparison catches the run. A variant note inside the leftover
    ("the actual page uses X") explaining away a wrong character is a
    rationalization flag: verify the variant against the fetched page before
@@ -169,6 +172,72 @@ claims they were checked against the original.
     be run and its output reconciled (block count + key strings) before any
     drafting that quotes from that corpus; "the script exists" is not "the
     corpus is fixed".
+
+22. Reconstructed scene detail is the highest-risk error class: a drafter
+    writes props, dialogue, or attributions the source never says, fluently
+    and with confidence. One prep draft (episode 017) produced nine
+    grep-confirmed true errors in a single pass, six classified as memory
+    intrusion, several outright fabrications: a spear inscribed
+    「常山趙子龍」 carried by a wounded soldier (the page has an unnamed
+    arrow-stricken escort soldier; 「公孫瓚帳下舊將」 also zero-hit),
+    淳于导 given a 三尖兩刃刀 that belongs to a different general (his
+    page says 手提大刀，引著千餘軍), and two rewritten lines of bridge
+    dialogue — every one quotable-sounding. A substring verifier
+    can only report MISS; it cannot tell a true quote from a fluent
+    invention, and when the invention borrows real strings from elsewhere
+    in the corpus (item 18) it passes green. Rule: paraphrasable narration
+    must never carry quote marks (概括语不混引号); every MISS gets a
+    per-item go-to-source ruling, not a batch wave-through; absence
+    evidence in the draft ("the source has no such scene") must be
+    re-grepped with the source actually open.
+
+23. A splice can impersonate an original. Claiming a four-character phrase
+    is "verbatim chronicle text" when the source has it as two separate
+    locutions (「實懷悲慚」 + 「遂欷歔流涕」, never 「悲慚流淚」) is a
+    fabrication with real source material. Same family: jumping quotes —
+    quoting 「棄其刀戟，折節學問」 while silently skipping the middle of
+    the sentence (更疏巾單衣), which reads as continuous source text. A
+    green substring check on the full phrase catches the splice only when
+    the whole splice is quoted; partial splices inside paraphrase need the
+    grep-the-quoted-span check. Rule: when a claim says "original wording",
+    grep the quoted span as one string; if it only hits in pieces, it is a
+    splice — either quote one continuous span or drop the quote marks.
+
+24. Numeric claims must be internally consistent with the quote they
+    measure. One closeout claimed "the core sentence is 23 characters"
+    while quoting a 14-character excerpt of it in the same section; a
+    difference table labeled a 12-character excerpt "23 字". Measure with
+    one stated rule (e.g. punctuation stripped, whitespace stripped) and
+    keep the excerpt-or-full-sentence choice consistent with the number:
+    after fixing, the full sentence 「雲身抱弱子，即後主也，保護甘夫人，
+    即後主母也，皆得免難」 is 23 characters stripped — the excerpt was the
+    liar, not the count. Duration/word-count lines are measurements too
+    (item 12): an 8501-character measured total replaced a `____`
+    placeholder the drafting round never filled.
+
+25. A correction list in a self-check section is itself claims, and it can
+    drift from what was actually edited. One self-check said "33→23
+    corrected in all three places" while two more occurrences of "33 个字"
+    survived in the same draft's storytelling-notes section; another round
+    recorded a grep-zero-hit finding that a later re-grep overturned
+    (「劉皇叔」 "never in novel037-040" — novel038 alone has it twice, in
+    the boy attendant's line and in 孔明's parting words to 諸葛均). Rule:
+    after applying a correction list, re-grep the whole artifact for every
+    corrected string (expect zero survivors) instead of trusting the list;
+    treat a recorded zero-hit grep as unverified until re-run — key
+    absence findings need a second keyword or a context re-read before
+    they enter the record.
+
+26. Quote-style drift between rounds creates silent extractor failure. A
+    drafting round emitted 244 `\"` escapes in one episode while the rest
+    of the series uses plain `"`; a prep draft used corner quotes 「」 while
+    its verifier was built for straight quotes and silently extracted zero
+    quotes — a 0-block run that looks like "no quotes to check" instead of
+    "checker sees nothing". Rule: at closeout, grep the artifact for the
+    series' canonical quote style and for stray escape sequences (`\"`,
+    mixed 「」/"" in one file); when a verifier reports zero extracted
+    quotes for a document known to contain quotes, suspect style mismatch
+    before concluding the document is quote-free.
 
 ## B. Script, audit, or release-gate results
 
