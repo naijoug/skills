@@ -239,6 +239,73 @@ claims they were checked against the original.
     quotes for a document known to contain quotes, suspect style mismatch
     before concluding the document is quote-free.
 
+27. A self-check or notes section written before the checks ran is a
+    fabrication of its own kind. Three rounds in one chain each recorded
+    self-assessments the artifact itself contradicted: a prep self-check
+    claimed a 44-item classification while its own sub-counts summed to 46;
+    a doubt-section (存疑) entry said a risky quote had "already been
+    rewritten away" while the quote still stood in the body verbatim (with
+    a mis-copied character besides); a presenter-notes line described the
+    body's wording as 「兩個attendee」 when the body actually reads plain
+    「出席的只有两个人」 — a claim about the body that the body disproves.
+    Rule: self-check sections are written after the run, from the run's
+    actual output, and describe only edits already applied; every
+    "already fixed / already avoided" claim is closed out by grepping the
+    body for the old wording (expect zero survivors, item 25), and every
+    note that quotes the body's own wording is checked against the body.
+
+28. A remembered idiom or a compression of a long parallel sentence wears
+    quote marks as fluently as a real citation. One final draft said the
+    novel preserved 「过目成诵」 verbatim — grep-zero across the whole
+    corpus; the page reads 「看過一遍，便不遺忘」. Same family in the same
+    chain: a six-clause parallel (「為將而不通天文，不識地利，不知奇門，
+    不曉陰陽，不看陣圖，不明兵勢，是庸才也」) compressed into a quoted
+    「為將而不通天文是庸才」; 「全軍喜悅」 standing in for 「諸軍聞之，
+    俱各喜悅」; and a cross-episode self-citation ("episode 013 said
+    「有借有还」") that a grep over the whole series disproved. Rule:
+    fluency is not provenance — before any four-character idiom, shortened
+    parallel, or remembered catchphrase enters quote marks, grep the quoted
+    span as one string across the corpus (item 23); on zero hits it is a
+    modern paraphrase and stays out of the quotes.
+
+29. Text added after a green verifier run is unverified text. Quote-level
+    padding beats added to lift a word count into the target range (eight
+    in one episode) carried two transcription errors — a line rewritten
+    from memory as 「誰可為我引一人，探聽實信？」 where the page reads
+    「誰敢直入周瑜寨中，探聽實信？」, and 你 substituted for the page's 汝 —
+    and the verifier's earlier pass had been green before those additions
+    existed. Rule: the final verifier run must cover the committed state;
+    every post-pass edit restarts the pass ("补节拍也要过验证器"). A green
+    report describes a snapshot, not the file.
+
+30. A normalizing matcher's OK is not evidence of the source's exact
+    orthography. One prep quoted 「不閑軍事」 while the fetched page reads
+    「不閒軍事」: the t2s normalization maps both 閑 and 閒 to the same
+    simplified character, so the comparison hit and the wording mismatch
+    passed silently — the equivalence class added to defeat converter gaps
+    (item 10) also erases real variant differences when the discipline is
+    "match the page's characters exactly". Rule: when a series rule
+    requires the page's exact wording, grep the raw page once for the final
+    wording with no normalization; a normalizer hit plus a raw-grep miss is
+    a wording defect, not a pass.
+
+31. English words intrude into Chinese narration one at a time and pass
+    eyeball review: handed inside a battle narration, position inside an
+    analysis bullet, TA used as a pronoun, attendee inside presenter
+    notes — four inside one six-episode chain. Rule: close out
+    Chinese-prose artifacts with an ASCII-word residue check (a regex over
+    `[A-Za-z]{2,}` against a short whitelist of tool and format names); it
+    is one cheap grep that catches a class humans read straight past.
+
+32. Two quoted spans with nothing between the closing and opening marks
+    merge into one pseudo-quote: 「聯盟締造者」「天氣控制器」 written
+    back-to-back, or a quote continued after a dash, extracted as a single
+    block that MISSed as a unit and read like a source mismatch. Rule: in
+    the artifact, never place two quote blocks adjacent without an
+    intervening word — join them with 与/和 or break with a comma outside
+    the quotes; when a verifier MISS looks like two quotes welded together,
+    split the block before ruling on either half.
+
 ## B. Script, audit, or release-gate results
 
 Leftover says a script, audit, or readiness gate "passes / all green / N items
