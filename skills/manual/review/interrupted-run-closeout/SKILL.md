@@ -24,6 +24,17 @@ If the files could plausibly be the user's own edits, do not adopt them; report
 them as unattributed and stop. This skill only closes out work that a previous
 agent run evidently produced.
 
+A live run produces the same four signals: fresh mtime, no notebook entry, no
+commit, substantial diff. The mid-state of an active writing session and an
+interrupted leftover are isomorphic on disk; the only difference is whether a
+process still owns the work. Before adopting anything, check for a live owner:
+agent processes for this workspace in `ps`, a verifier or generator script
+regenerated minutes ago. If one is running, the artifact is in-progress, not
+orphaned — do not touch its write paths this round, pick orthogonal work, and
+re-check on the next wake-up. Only work with no live owner becomes closeout
+material (observed twice in one chain: a writer session held a finished-looking
+draft across two scheduled rounds; a third round found it landed and committed).
+
 ## Non-negotiables
 
 - Never commit on the strength of the leftover text's own claims. Redo the
