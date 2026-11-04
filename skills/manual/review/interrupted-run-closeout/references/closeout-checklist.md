@@ -306,6 +306,20 @@ claims they were checked against the original.
     the quotes; when a verifier MISS looks like two quotes welded together,
     split the block before ruling on either half.
 
+33. In a repo where another session also works, `git status --short` is
+    not a commit-safety check. One commit round saw a clean-looking tree,
+    ran `git add <my-file>`, and swept two files another session had
+    already staged into the commit: `git add` adds to the index, it never
+    clears other people's staged entries, and the `M ` prefix in
+    `git status --short` means staged, not worktree-dirty. Rule: before
+    committing in a shared-dirty repo, run `git diff --cached --stat` and
+    name every staged file as yours; to commit only your own files, either
+    commit from a clean index (`git restore --staged` the others first,
+    remember their staged state to restore afterwards) or use
+    `git commit -- <paths>` with an explicitly empty staging pass. A mixed
+    commit is recoverable (`git reset --soft HEAD~1` then re-commit), but
+    only if you notice it before pushing.
+
 ## B. Script, audit, or release-gate results
 
 Leftover says a script, audit, or readiness gate "passes / all green / N items
