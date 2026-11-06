@@ -20,6 +20,9 @@ __pycache__/
 venv/
 
 # Local tool settings
+/.agent/
+/.agents/
+/skills-lock.json
 .claude/settings.local.json
 .alma-snapshots
 
