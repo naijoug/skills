@@ -1,0 +1,6 @@
+interface:
+  display_name: "Workspace Artifacts"
+  short_description: "Inspect local artifacts and finalize disposable runs"
+  default_prompt: "Use $ng-tool-workspace-artifacts to review workspace artifacts and preview cleanup."
+policy:
+  allow_implicit_invocation: false

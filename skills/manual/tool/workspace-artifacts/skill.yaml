@@ -1,0 +1,21 @@
+id: ng-tool-workspace-artifacts
+version: 1.0.0
+title: Workspace Artifacts
+summary: Audit workspace disk usage, share per-repository caches and finalize explicitly registered disposable outputs.
+kind: prompt_only
+tags:
+  - workspace
+  - cache
+  - cleanup
+  - local-development
+triggers:
+  keywords:
+    - 临时产物盘点
+    - 工作区缓存清理
+    - 运行收尾
+    - workspace artifact cleanup
+compatibility:
+  tools:
+    - codex
+    - claude-code
+    - amp
