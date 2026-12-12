@@ -1,5 +1,5 @@
 id: ng-tool-ref
-version: 1.2.0
+version: 1.2.1
 title: Ref Pack Builder
 summary: Prepare selected local source checkouts and a reusable implementation memo for a requested reference pack.
 kind: prompt_only
