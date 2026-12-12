@@ -1,7 +1,7 @@
 id: ng-review-interrupted-run-closeout
-version: 1.11.1
+version: 1.12.0
 title: Interrupted Run Closeout
-summary: Independently verify, correct, and commit finished-looking leftovers from an interrupted agent run before treating them as done. Use for fresh uncommitted artifacts with unverified self-assessed claims, after confirming no live session still owns them.
+summary: Verify abandoned agent work after confirming ownership, repair disproved claims within scope and commit only when authorized.
 kind: prompt_only
 tags:
   - review

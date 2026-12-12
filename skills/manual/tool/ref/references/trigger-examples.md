@@ -12,10 +12,12 @@
 - "Create a reference pack for building an agent framework, including docs/ref.md and cloned repos"
 - "Find related open-source implementations for this feature and clone the best ones into .ref/"
 - "I want local reference repos and a durable implementation memo before coding"
-- "Gather official docs and benchmark repos for this architecture, then summarize concrete mechanisms"
+- "Gather official docs and clone reference repos locally for this architecture, then summarize concrete mechanisms"
 
 ## Negative / Near Miss
 
+- "只把类似的 GitHub 项目按 Star 排名写到 docs/research，不用下载源码。"
+- "Compare three public implementations in a report. Leave the checkout unchanged."
 - "Search the web for the latest AI news" (general search/trending, not a local reference pack)
 - "Pick the best npm package for this task" (dependency selection only, no reference workspace)
 - "Implement this feature now" (direct implementation, not reference gathering first)

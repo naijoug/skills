@@ -25,6 +25,7 @@
 
 ## Negative / Near Miss
 
+- "只运行一次已有的启动命令，不改脚本。"
 - "帮我写一个单元测试" (test authoring, not debug orchestration)
 - "部署到生产" (deployment, not local debug)
 - "搜索一下这个错误" (ordinary web research)
@@ -32,6 +33,11 @@
 - "设计 API" (api-design)
 - "做代码 review" (pr review)
 - "Fix this one bug in login.ts" (single targeted fix, not a workflow)
+
+## Workflow checks
+
+- A pair of launchers must work without adding a repository orchestrator.
+- A matrix run with one skipped service must leave that service untouched.
 
 ## Narrow first
 

@@ -1,74 +1,50 @@
 ---
 name: ng-review-interrupted-run-closeout
-description: Use when a scheduled or agent run left fresh uncommitted files with unverified claims - recent mtime, no notebook entry, not committed - and the leftovers must be independently verified, corrected, and closed out before committing.
+description: Independently verify finished-looking, uncommitted work left by an interrupted agent. Check ownership before adopting any changes.
 ---
 
-# Interrupted Run Closeout
+# Interrupted run closeout
 
-An interrupted run leaves finished-looking but unrecorded work behind. Close it
-out in one pass: recognize the leftover, redo every verification claim with your
-own tools, fix what the verification disproves, synchronize the ledgers the
-leftover claims were already updated, then commit with evidence.
+Use for apparently finished work from a previous agent with unverified claims.
+An ordinary handoff, an unattributed dirty tree or a request to inspect disk
+usage alone does not call for adopting work.
 
-## Recognize the pattern
+## Establish ownership before editing
 
-All four signals together, checked at run start:
+At startup look for all four signals together. The files were modified just
+before this run, no notebook entry or commit accounts for them, the diff is
+substantial, and it claims checks or updates already succeeded.
 
-- File mtime falls inside the window just before this run woke up.
-- No notebook entry covers the work; no commit contains it.
-- The diff is substantial (a finished artifact, not a scratch edit).
-- The text contains self-assessed claims: "verified", "all green",
-  "catalog synced", "quoted from the primary source".
+These signals can also describe an active writer. Check for an owning session,
+workspace processes and recent verifier or generator activity. If still active,
+leave those paths alone, choose independent authorized work and recheck later.
+If ownership is ambiguous or the files may be user edits, report that limit
+and do not adopt them. A review-only request stays read-only.
 
-If the files could plausibly be the user's own edits, do not adopt them; report
-them as unattributed and stop. This skill only closes out work that a previous
-agent run evidently produced.
+## Verify and repair
 
-A live run produces the same four signals: fresh mtime, no notebook entry, no
-commit, substantial diff. The mid-state of an active writing session and an
-interrupted leftover are isomorphic on disk; the only difference is whether a
-process still owns the work. Before adopting anything, check for a live owner:
-agent processes for this workspace in `ps`, a verifier or generator script
-regenerated minutes ago. If one is running, the artifact is in-progress, not
-orphaned — do not touch its write paths this round, pick orthogonal work, and
-re-check on the next wake-up. Only work with no live owner becomes closeout
-material (observed twice in one chain: a writer session held a finished-looking
-draft across two scheduled rounds; a third round found it landed and committed).
+Use the matching [claim checks](references/closeout-checklist.md) for quotes,
+script results, catalogs or downstream consistency. Reproduce every verification
+claim independently, including counts and claimed updates to related files.
+When a check could pass on empty or wrong input, confirm it rejects a known
+defect in a disposable copy.
 
-## Non-negotiables
+Within the authorized scope, correct disproved claims and affected records,
+then rerun checks on the final state. Leave earlier notebook entries intact.
+Append corrections to today's entry when maintaining a notebook. Report any
+remaining uncertainty and never commit known false claims.
 
-- Never commit on the strength of the leftover text's own claims. Redo the
-  verification this run, with a method whose failure you can observe.
-- A verification that could pass vacuously needs a negative control: a
-  fabricated citation must fail the comparison; an injected defect must trip
-  the audit or gate.
-- When verification disproves a claim, fix the artifact first, then commit.
-  Do not commit a known-false statement with a note attached.
-- Sync what the leftover claims was synced: catalogs, README ledgers, link
-  targets, event pools. A leftover that says "catalog row added" while the
-  catalog has no such row is itself a finding.
-- Earlier notebook entries that misrecorded state are corrected by an appended
-  note in today's entry, never by editing history.
+## Deliver within scope
 
-## Verify by claim type
+Commit only when authorized. Inspect `git diff --cached --stat`, the staged
+diff and the working changes for each target. Leave unrelated staged entries
+intact. For wholly owned files, add new paths explicitly and use
+`git commit --only -m "<message>" -- <paths>`. This includes working-tree
+changes to named files. Exclude files with mixed ownership until the changes
+can be isolated. Read back the commit and confirm unrelated staging is intact.
 
-Pick the matching pattern in [closeout checklist](references/closeout-checklist.md):
+Report the original claims, checks performed, corrections, gaps and any next
+action. Record them in the applicable notebook with a real commit hash only
+when a commit was made.
 
-- Quoted primary sources: fetch the original page, normalize whitespace,
-  exact-substring compare every quote, plus one fabricated-quote negative
-  control.
-- Script or release-gate results: rerun the script and gate yourself; add an
-  injected-defect negative control when the script could report success
-  vacuously.
-- Catalog/README consistency: diff the ledgers, resolve every new link target.
-- Boundary claims ("downstream text unchanged"): re-check each affected
-  downstream file against the new finding.
-
-## Deliver
-
-Commit only this closeout's files with explicit paths after inspecting the
-staged diff. Record in the notebook: what was claimed, what you re-verified and
-how, what failed and was fixed, the commit hash, and the next actionable step.
-State unverified remnants instead of implying completion.
-
-For routing maintenance, see [trigger examples](references/trigger-examples.md).
+For selection checks, see [trigger examples](references/trigger-examples.md).

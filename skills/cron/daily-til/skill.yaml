@@ -1,11 +1,11 @@
 id: daily-til
-version: 1.2.0
+version: 1.3.0
 title: TIL Journal
-summary: Today I Learned journal — daily cron sweep harvests recordable knowledge from past sessions; manual modes capture, review, summarize, or search
+summary: Capture or retrieve TIL entries, summarize a period, or collect lessons from authorized sessions in a scheduled or one-off sweep.
 kind: prompt_only
 schedule:
   recommended: "0 22 * * *"
-  description: Once per day, near end-of-day, to sweep the past 24 hours of AI sessions
+  description: Daily near the end of the day, resuming from the last successful sweep
 tags:
   - knowledge
   - TIL
@@ -20,16 +20,16 @@ triggers:
     - TIL
     - today I learned
     - 记录知识
-    - 记录一下
+    - 检索学习笔记
     - 知识日记
-    - 今日回顾
-    - 本周总结
-    - 本月总结
-    - 年度总结
-    - daily review
-    - weekly summary
-    - monthly summary
-    - yearly summary
+    - 今日知识回顾
+    - 本周学习总结
+    - 本月知识总结
+    - 年度知识总结
+    - daily TIL review
+    - weekly learning summary
+    - monthly learning summary
+    - yearly learning summary
     - til sweep
     - daily sweep
 compatibility:

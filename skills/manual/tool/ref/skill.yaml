@@ -1,7 +1,7 @@
 id: ng-tool-ref
-version: 1.1.0
+version: 1.2.0
 title: Ref Pack Builder
-summary: Build a local reference pack for a feature or product: gather relevant docs, clone selected open-source repos into .ref/, and write docs/ref.md with implementation notes
+summary: Prepare selected local source checkouts and a reusable implementation memo for a requested reference pack.
 kind: prompt_only
 tags:
   - research
@@ -15,16 +15,12 @@ triggers:
     - ref skill
     - reference pack
     - docs/ref.md
-    - related open source projects
+    - local reference workspace
     - implementation references
     - clone reference repos
     - reference repos
-    - 参考资料
-    - 参考文档
-    - 对标项目
-    - 相关开源项目
-    - 开源实现参考
-    - 技术选型参考
+    - 本地参考包
+    - 克隆参考项目
     - 参考仓库
 compatibility:
   tools:

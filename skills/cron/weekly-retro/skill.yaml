@@ -1,7 +1,7 @@
 id: weekly-retro
-version: 1.1.1
+version: 1.2.0
 title: Weekly Coding Retro
-summary: Weekly engineering retrospective to identify recurring mistakes, debugging patterns, and PR themes for next-week improvement
+summary: Review repeated engineering issues using available evidence and choose measurable experiments for next week.
 kind: prompt_only
 schedule:
   recommended: "0 18 * * 5"
@@ -18,12 +18,12 @@ triggers:
     - weekly retro
     - coding retro
     - retrospective
-    - weekly review
+    - weekly engineering review
     - recurring mistakes
     - improvement experiment
-    - 周报
-    - 复盘
-    - 个人复盘
+    - 编码复盘
+    - 工程复盘
+    - 返工复盘
     - 编程习惯
     - 技术回顾
 compatibility:

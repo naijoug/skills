@@ -48,61 +48,20 @@ async function getProfileResponse(userId: string): Promise<Response> {
 ### Findings
 | Priority | Checkpoint | Finding | Risk | Recommended fix |
 |---|---|---|---|---|
-| P0 | Public error safety | `message: String(error)` sends raw database text to clients. | Clients may see SQLSTATE, table names, hostnames, driver classes, or stack fragments. | Translate to domain codes/messages before response; log raw cause separately. |
+| P0 | Public error safety | `message: String(error)` sends raw database text to clients. | Clients may see SQLSTATE, table names, hostnames, driver classes, or stack fragments. | Translate to domain codes/messages before response; retain the cause in protected diagnostics, redacting sensitive data. |
 | P1 | Classification / recovery | Timeout detection parses strings and returns fallback immediately inside the handler catch. | Different driver wording breaks behavior; retry/degrade policy is implicit and untested. | Introduce typed adapter errors and a decision table that names retryable/degradable cases. |
 | P2 | Context / typing | The catch block discards the original cause when creating the response. | Operators cannot trace which query or dependency failed from the public error path alone. | Wrap with context and preserve `cause` / `inner` for logs/traces. |
 
-### PR Comment Form
-When this review becomes a PR comment, convert the top finding into the same short form used by `books/tech-cards-handbook/chapters/error-boundary-review-checklist.md`. If the PR needs multiple comments, keep each one focused on one failure mode and use P0 for public leakage, P1 for classification/recovery ownership, and P2 for context preservation:
-
-```text
-[error-boundary][P0] profile handler exposes raw database errors to API callers
-
-Evidence: profile query + HTTP handler returns `{ code: "DB_ERROR", message: String(error) }` from the catch block.
-Risk: API clients may see SQLSTATE, table/index names, hostnames, driver classes, or stack fragments; replacing the message later may also erase the root cause unless diagnostics are preserved separately.
-Expected decision-table row:
-- Underlying error/signal: row not found; timeout / pool exhausted; SQL syntax / driver bug
-- Classification: typed adapter errors, not `message.includes("timeout")`
-- Domain error: `ProfileMissing` / `ProfileTemporaryUnavailable` / `ProfileInternalFailure`
-- Caller action: degrade only for approved missing-profile cases; retry bounded temporary failures; escalate internal failures
-- Public code/message: `PROFILE_TEMPORARY_UNAVAILABLE` or `INTERNAL`, with no SQL/host/path/driver text
-- Diagnostics location: `cause` / `inner`, structured log, trace span
-Suggested tests: assert public responses do not contain `SQLSTATE`, table names, hostnames, driver classes, or stack fragments; assert logs/traces retain the original driver error as `cause` / `inner`; assert retry/degrade ownership is explicit.
+### Suggested Tests
+- [ ] Classification test: row-not-found maps to `ProfileMissing`, timeout maps to `ProfileTemporaryUnavailable`, syntax error maps to `ProfileInternalFailure`.
+- [ ] Retry/degrade test: temporary database failure retries with bounded backoff, then handler-owned fallback is explicit.
+- [ ] Public response redaction test: response body never includes `SQLSTATE`, table/index names, hostnames, driver class names, or raw stack text.
+- [ ] Cause/context preservation test: logs/traces retain query name, safe user identifier, and original driver error as `cause` / `inner`.
 ```
 
-```text
-[error-boundary][P1] timeout recovery is classified by string parsing and owned by the handler catch block
+## PR-comments-only mode
 
-Evidence: the handler checks `message.includes("timeout")` and immediately returns `{ displayName: "Anonymous" }` without a typed adapter error, retry budget, or decision-table row.
-Risk: driver wording changes can skip the fallback or misclassify non-timeout failures; retry/degrade policy is hidden in ad hoc catch logic instead of being reviewable by callers.
-Expected decision-table row:
-- Underlying error/signal: timeout / pool exhausted from the profile database adapter
-- Classification: typed `ProfileTemporaryUnavailable` or discriminated adapter error, not substring matching
-- Domain error: `ProfileTemporaryUnavailable`
-- Caller action: retry with bounded backoff, then degrade only if the profile view owns that business tolerance
-- Public code/message: `PROFILE_TEMPORARY_UNAVAILABLE` or explicit degraded profile response with `degraded=true`
-- Diagnostics location: original driver error as `cause` / `inner`, retry attempt count in structured logs/traces
-Suggested tests: assert timeout and pool exhaustion map to the same retryable domain error; assert unknown driver messages do not silently degrade; assert retry exhaustion is observable and fallback ownership is tested.
-```
-
-```text
-[error-boundary][P2] profile error response path discards the root cause chain
-
-Evidence: the catch block converts the thrown value to `String(error)` and returns a response, but no wrapped error, `cause`, `inner`, trace attribute, or structured log keeps the original dependency failure attached to the profile lookup context.
-Risk: after public redaction is fixed, operators may lose the query name, user id scope, retry attempts, and original driver exception needed to debug incidents.
-Expected decision-table row:
-- Underlying error/signal: any profile query failure after adapter classification
-- Classification: preserve adapter error type while adding handler/service context
-- Domain error: `ProfileInternalFailure` or the classified profile domain error
-- Caller action: escalate or degrade according to the decision table, without dropping diagnostics
-- Public code/message: stable domain code only; no raw dependency text
-- Diagnostics location: `cause` / `inner`, trace span, structured log fields for query name and safe user identifier
-Suggested tests: assert wrapping preserves the original driver error as `cause` / `inner`; assert logs/traces include profile lookup context; assert public response redaction does not remove operator diagnostics.
-```
-
-### PR-comments-only mode
-
-Use this mode when the user explicitly asks for comments to paste into a PR, or when a review tool has already summarized the diff and only needs actionable comments. Do not repeat the full decision table unless the user asks for the complete review; in short, omit the full decision table and output 1–3 focused comments tied to one owner each.
+Choose the relevant comment forms for a comments-only request. The examples below illustrate distinct fixes.
 
 ```markdown
 ## Error Boundary PR Comments
@@ -116,7 +75,7 @@ Use this mode when the user explicitly asks for comments to paste into a PR, or 
 2. `[error-boundary][P1] <classification or recovery ownership title>`
    - Evidence: <string parsing, hidden retry, silent fallback, adapter-owned degrade>
    - Risk: <misclassification, retry storm, hidden business policy, untested fallback>
-   - Expected decision-table row: <retryable/degradable signal → typed domain error → owner-owned retry/degrade policy>
+   - Expected decision-table row: <retryable/degradable signal → typed domain error → caller-owned retry/degrade policy>
    - Suggested tests: <retry budget, fallback ownership, unknown-error escalation>
 
 3. `[error-boundary][P2] <context preservation title>`
@@ -131,7 +90,7 @@ Rules for this short mode:
 - Keep `Evidence`, `Risk`, `Expected decision-table row`, and `Suggested tests` in every comment; omit broad background.
 - Prefer one P0/P1/P2 comment per distinct owner; merge comments only when the same code owner can fix them in one patch.
 - If there is no concrete diff, file, function, or relative path evidence, ask for the missing review target instead of inventing a PR comment.
-- If a full error boundary design is still missing, say that PR-comments-only mode is insufficient and fall back to the full review output shape above.
+- When the design is incomplete, limit each comment to what the inspected evidence supports. Keep the requested format.
 
 ### PR-comments-only mini fixture
 
@@ -160,7 +119,7 @@ Expected short-mode output:
 
 Fixture expectations:
 
-- Output starts with `## Error Boundary PR Comments`, not the full review table.
+- The response contains only actionable PR comments.
 - It contains 1–3 comments and each comment has concrete relative path evidence.
 - It includes at least one P0 public-leakage comment and one P1 classification/recovery comment when both failures are present.
 - It does not invent line numbers, hidden implementation details, or logs/traces that are not visible in the diff evidence.
@@ -168,7 +127,7 @@ Fixture expectations:
 
 ### PR-comments-only insufficient-evidence fixture
 
-Use this anti-fixture when the user asks for PR comments but provides no concrete diff, relative path, function name, or error-flow evidence. Short mode should refuse to invent review comments and should either ask for the missing target or fall back to the full review workflow when enough design context is available.
+Use this anti-fixture when the user asks for PR comments but provides no concrete diff, relative path, function name, or error-flow evidence. Inspect available context before asking for the missing target.
 
 ```text
 Input:
@@ -192,29 +151,13 @@ Anti-fixture expectations:
 - It may offer to run the full error-boundary review only if enough design context is available.
 - It preserves the no-hallucination rule: do not invent line numbers, logs, traces, handler names, or hidden implementation details.
 
-### Suggested Tests
-- [ ] Classification test: row-not-found maps to `ProfileMissing`, timeout maps to `ProfileTemporaryUnavailable`, syntax error maps to `ProfileInternalFailure`.
-- [ ] Retry/degrade test: temporary database failure retries with bounded backoff, then handler-owned fallback is explicit.
-- [ ] Public response redaction test: response body never includes `SQLSTATE`, table/index names, hostnames, driver class names, or raw stack text.
-- [ ] Cause/context preservation test: logs/traces retain query name, user id, and original driver error as `cause` / `inner`.
-```
+## Review criteria
 
-## Eval Rubric
+A full review maps each failure to a caller decision before proposing broader
+changes. A comments-only review gives the applicable evidence, risk, expected
+behavior and tests directly in the comments. Split independent fixes by owner.
 
-A good review should:
-
-- include a decision table before broad refactor advice;
-- separate public response safety from operator diagnostics;
-- flag string parsing of errors as unstable classification;
-- distinguish retryable temporary failures from degradable not-found cases;
-- require a redaction test and a cause-preservation test;
-- include a PR comment form for the highest-priority finding when the review is meant to be pasted into code review, and split P0/P1/P2 comments when leakage, recovery ownership, and cause preservation need separate owners.
-
-A weak review usually:
-
-- only says "add better error messages";
-- recommends catching all errors and returning `500` without stable codes;
-- accepts fallback inside the database adapter without naming caller ownership;
-- removes the raw error entirely instead of preserving it for logs/traces;
-- gives a long narrative finding but no paste-ready `[error-boundary][P0/P1/P2]` comment with evidence, risk, expected decision row, and tests.
-- collapses classification/recovery and cause preservation into the P0 leakage comment, making it unclear which owner should fix P1 retry/degrade policy versus P2 diagnostics.
+Check whether the review flags string-based classification and distinguishes
+bounded retries from permitted fallbacks. Reject a blanket 500 response, a
+silent adapter fallback, or a fix that removes the cause along with the public
+leak. Test both public redaction and diagnostic preservation.

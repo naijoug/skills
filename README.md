@@ -21,7 +21,7 @@ Old Manager data import and rollback are outside the current scope.
         ├── plan/     # create
         ├── review/   # agent-preflight-script-test, agent-release-gate,
         │             # error-boundary, handoff-receipt, interrupted-run-closeout
-        └── tool/     # debug-loom, openclaw, ref
+        └── tool/     # debug-loom, openclaw, ref, workspace-artifacts
 ```
 
 
@@ -31,8 +31,30 @@ skills**). Three overlapping
 entries are merged into existing workflows, two generic writing/verification
 entries become optional documentation, and the unreliable personal-profile
 pipeline is disabled. Historical sources are recoverable from Git commit
-`1d23902`; the root archives and quality tooling have been removed. See the [current migration and usability report](docs/skills-consolidation-2026-10-28.md)
+`1d23902`; the root archives and quality tooling have been removed. See the [October migration and usability report](docs/skills-consolidation-2026-10-28.md)
 and the [earlier consolidation](docs/skills-consolidation-2026-10-15.md).
+
+## Choose a skill by outcome
+
+The current collection has **21 skills** across three categories. The
+[comparison of other skill libraries](docs/research/README.md) describes
+the earlier 20-skill snapshot. See the [consolidation plan](docs/plans/2026-12-12-skill-consolidation.md)
+for the current routing decisions.
+
+| If you need to… | Choose | Boundary |
+| --- | --- | --- |
+| Get English coaching or correct a skill | [in-english](skills/auto/in-english/SKILL.md) for language help, [skill-smith](skills/auto/skill-smith/SKILL.md) for a skill fix | Coaching respects opt-outs. A skill fix applies to an existing package. |
+| Record or search what you learned | [daily-til](skills/cron/daily-til/SKILL.md) | Personal journal. Use [daily-trending](skills/cron/daily-trending/SKILL.md) for outside news. |
+| Find repeated problems in the week's engineering work | [weekly-retro](skills/cron/weekly-retro/SKILL.md) | Turn evidence into experiments. A project status update can be answered directly. |
+| Decide what to practise or start a drill | [personal-coach](skills/manual/growth/personal-coach/SKILL.md) for a plan, [engineering](skills/manual/growth/engineering/SKILL.md) for guided practice | Routine implementation needs neither. |
+| Study implementations locally or plan a change | [ref](skills/manual/tool/ref/SKILL.md) for a reference pack, [create](skills/manual/plan/create/SKILL.md) to write or assess a plan | A comparison report alone needs no checkout. Reviewing a plan leaves it intact. |
+| Design or implement a UI change | [ui-mockup-prompt-brief](skills/manual/design/ui-mockup-prompt-brief/SKILL.md) for a visual brief, [inline-command-palette-minimum](skills/manual/design/inline-command-palette-minimum/SKILL.md) for inline search commands | A brief alone does not change the UI. |
+| Test demand for an offer | [income-asset-validation](skills/manual/growth/income-asset-validation/SKILL.md) | Publishing and outreach require authorization. |
+| Review how callers handle failures | [error-boundary](skills/manual/review/error-boundary/SKILL.md) | Trace a concrete failure from dependency to public response. |
+| Improve local development or inspect a gateway | [debug-loom](skills/manual/tool/debug-loom/SKILL.md) for launch scripts, [openclaw](skills/manual/tool/openclaw/SKILL.md) for gateway operations | Diagnosis alone does not authorize service changes. |
+| Check readiness or improve preflight tests | [agent-release-gate](skills/manual/review/agent-release-gate/SKILL.md) for a verdict, [agent-preflight-script-test](skills/manual/review/agent-preflight-script-test/SKILL.md) for fixtures | A release review grants no deployment authority. |
+| Continue a scheduled task or pass work to someone else | [hourly-progress](skills/cron/hourly-progress/SKILL.md) for a scheduled slice, [handoff-receipt](skills/manual/review/handoff-receipt/SKILL.md) for a record | A handoff alone authorizes no commits. |
+| Resolve leftovers | [interrupted-run-closeout](skills/manual/review/interrupted-run-closeout/SKILL.md) for abandoned work, [workspace-artifacts](skills/manual/tool/workspace-artifacts/SKILL.md) for disposable outputs | Verify ownership before adoption. Disk cleanup starts with a read-only preview. |
 
 ## Skill Categories
 
@@ -41,13 +63,15 @@ Category comes from the directory path, not `skill.yaml`:
 | Category | Meaning | Typical examples |
 |----------|---------|------------------|
 | `skills/auto/<skill>` | Auto-injected via `inject.md`; activates always-on or on noticed conditions | `in-english`, `skill-smith` |
-| `skills/cron/<skill>` | Installed normally; driven by external scheduled triggers, not manual invocation | `daily-til`, `daily-trending`, `weekly-retro` |
+| `skills/cron/<skill>` | External scheduling, with on-demand modes where defined | `daily-til`, `daily-trending`, `weekly-retro` |
 | `skills/manual/<group>/<skill>` | Only runs when explicitly selected or invoked via its full skill id, e.g. `/ng-plan-create` | most task skills |
 
 Behavior:
 
 - `auto` skills are auto-injected by the Loom CLI when they provide `inject.md` (writes into `~/.claude/CLAUDE.md` / `~/.codex/AGENTS.md`)
-- `cron` skills are installed normally but intentionally not auto-injected; fire from `/cron`, `launchd`, or system `cron`
+- `cron` skills use external triggers such as `/cron`, `launchd`, or system `cron`.
+  They are installed without auto-injection. `daily-til`, `daily-trending` and
+  `weekly-retro` also accept direct requests. `hourly-progress` is scheduled.
 - `manual` skills are the ones exposed by Loom’s `ng` entrypoint and `--with-slash-commands`
 - manual subgroup comes from the second directory level under `skills/manual/`
 
@@ -262,6 +286,6 @@ Local reference clones, snapshots, uploads, Claude settings and old work logs
 have been cleaned from this checkout. Repository research remains in
 [reference notes](docs/ref.md), including the last local clone revisions.
 
-The 20 active packages live under `skills/`. Earlier sources and validation tools
+The active packages live under `skills/`. Earlier sources and validation tools
 can be inspected in commit `1d23902` without restoring their directories. See the
-[current consolidation record](docs/skills-consolidation-2026-10-28.md).
+[October consolidation record](docs/skills-consolidation-2026-10-28.md).

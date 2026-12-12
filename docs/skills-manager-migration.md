@@ -1,6 +1,6 @@
 # Skills 管理功能归 Loom
 
-本仓库只维护 `skills/` 中的 19 个活动技能和必要说明；安装与管理使用 Loom。
+本仓库只维护 `skills/` 中的[活动技能](../README.md#choose-a-skill-by-outcome)和必要说明。安装与管理使用 Loom。
 旧 Manager 应用、启动器、数据和根目录质量工具均不再保留。
 
 ## 管理入口
