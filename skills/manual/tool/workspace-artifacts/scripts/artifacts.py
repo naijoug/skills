@@ -182,7 +182,8 @@ def review(run, resolved=False):
             files.append(path)
     days = 7 if data["exit_code"] == 0 else 30
     age = (time.time() - max([data["finished"], *[p.stat().st_mtime for p in files]])) / 86400
-    if files and age < days:
+    # A failure may leave only run.json if the command never opened its log.
+    if (files or data["exit_code"] != 0) and age < days:
         reason = f"retained ({age:.1f} of {days} days)"
     elif data["exit_code"] and not resolved:
         reason = "failed run; requires confirmed resolution"

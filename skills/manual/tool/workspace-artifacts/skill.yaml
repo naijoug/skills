@@ -1,5 +1,5 @@
 id: ng-tool-workspace-artifacts
-version: 1.0.0
+version: 1.0.1
 title: Workspace Artifacts
 summary: Audit workspace disk usage, share per-repository caches and finalize explicitly registered disposable outputs.
 kind: prompt_only

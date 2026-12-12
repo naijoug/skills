@@ -60,6 +60,36 @@ class CloseoutTests(unittest.TestCase):
         self.assertFalse(run.exists())
         self.assertEqual(image.read_bytes(), b"protected")
 
+    def run_without_output(self, exit_code):
+        code = self.cli("run", "example", "--output", "test.log", "--",
+                        sys.executable, "-c", f"raise SystemExit({exit_code})")
+        self.assertEqual(code, exit_code)
+        return next((self.repo / app.MANAGED / "runs").iterdir())
+
+    def test_empty_failure_still_requires_retention_and_resolution(self):
+        run = self.run_without_output(1)
+        data, files, _ = app.review(run)
+        self.assertEqual(files, [])
+        deadline = data["finished"] + 30 * 86400
+        with mock.patch.object(time, "time", return_value=deadline - 1):
+            with mock.patch.object(app, "ensure_idle") as idle:
+                with self.assertRaisesRegex(ValueError, "retained"):
+                    self.cli("finish", "example", run.name, "--resolved", "--apply")
+                idle.assert_not_called()
+            self.assertTrue((run / app.STATE).is_file())
+        with mock.patch.object(time, "time", return_value=deadline):
+            with self.assertRaisesRegex(ValueError, "requires confirmed resolution"):
+                self.cli("finish", "example", run.name, "--apply")
+            with mock.patch.object(app, "ensure_idle"):
+                self.cli("finish", "example", run.name, "--resolved", "--apply")
+        self.assertFalse(run.exists())
+
+    def test_empty_success_can_finish_immediately(self):
+        run = self.run_without_output(0)
+        with mock.patch.object(app, "ensure_idle"):
+            self.cli("finish", "example", run.name, "--apply")
+        self.assertFalse(run.exists())
+
     def test_failed_run_and_protected_files(self):
         run = self.run_log(1)
         with mock.patch.object(time, "time", return_value=time.time() + 31 * 86400):
