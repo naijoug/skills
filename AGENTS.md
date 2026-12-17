@@ -1,6 +1,6 @@
 # Repository Instructions
 
-外部账号操作前读取 `/Users/guojian/Workspace/naijoug/AGENTS.md`；个人工作区账号路由规则在临时 checkout 中同样适用。
+外部账号操作前读取 `~/Workspace/naijoug/AGENTS.md`；个人工作区账号路由规则在临时 checkout 中同样适用。
 
 ## Content and tooling
 
